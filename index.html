@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Manajemen Data Pemain (PWA & Multi-Posisi)</title>
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Data Pemain">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzI1NjNlYiIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjQiLz4KICA8cGF0aCBkPSJNMjU2IDE0OCBMMzIwIDE5NCBMMjk2IDI3MCBMMjE2IDI3MCBMMTkyIDE5NCBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTI1NiAxMDggVjE0OCBNMzIwIDE5NCBMMzc4IDE3NiBNMjk2IDI3MCBMMzM0IDMyNiBNMjE2IDI3MCBMMTc4IDMyNiBNMTkyIDE5NCBMMTM0IDE3NiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8dGV4dCB4PSIyNTYiIHk9IjQyMiIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI2OCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+REFUQTwvdGV4dD4KPC9zdmc+">
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzI1NjNlYiIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMjQiLz4KICA8cGF0aCBkPSJNMjU2IDE0OCBMMzIwIDE5NCBMMjk2IDI3MCBMMjE2IDI3MCBMMTkyIDE5NCBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPHBhdGggZD0iTTI1NiAxMDggVjE0OCBNMzIwIDE5NCBMMzc4IDE3NiBNMjk2IDI3MCBMMzM0IDMyNiBNMjE2IDI3MCBMMTc4IDMyNiBNMTkyIDE5NCBMMTM0IDE3NiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8dGV4dCB4PSIyNTYiIHk9IjQyMiIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI2OCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+REFUQTwvdGV4dD4KPC9zdmc+">
+  <link rel="manifest" id="manifestLink" href="data:application/manifest+json;charset=utf-8,eyJuYW1lIjogIkRhdGEgUGVtYWluIFNlcGFrIEJvbGEiLCAic2hvcnRfbmFtZSI6ICJEYXRhIFBlbWFpbiIsICJkZXNjcmlwdGlvbiI6ICJNYW5hamVtZW4gJiBGaWx0ZXIgRGF0YSBQZW1haW4gU2VwYWsgQm9sYSBkZW5nYW4gZHVrdW5nYW4gbXVsdGktcG9zaXNpIGRhbiBwZW55aW1wYW5hbiBvdG9tYXRpcy4iLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgImJhY2tncm91bmRfY29sb3IiOiAiI2Y4ZmFmYyIsICJ0aGVtZV9jb2xvciI6ICIjMjU2M2ViIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0ExTVRJZ05URXlJajRLSUNBOGNtVmpkQ0IzYVdSMGFEMGlOVEV5SWlCb1pXbG5hSFE5SWpVeE1pSWdjbmc5SWpFeE1pSWdabWxzYkQwaUl6STFOak5sWWlJdlBnb2dJRHhqYVhKamJHVWdZM2c5SWpJMU5pSWdZM2s5SWpJMU5pSWdjajBpTVRRNElpQm1hV3hzUFNKdWIyNWxJaUJ6ZEhKdmEyVTlJaU5tWm1abVptWWlJSE4wY205clpTMTNhV1IwYUQwaU1qUWlMejRLSUNBOGNHRjBhQ0JrUFNKTk1qVTJJREUwT0NCTU16SXdJREU1TkNCTU1qazJJREkzTUNCTU1qRTJJREkzTUNCTU1Ua3lJREU1TkNCYUlpQm1hV3hzUFNJalptWm1abVptSWk4K0NpQWdQSEJoZEdnZ1pEMGlUVEkxTmlBeE1EZ2dWakUwT0NCTk16SXdJREU1TkNCTU16YzRJREUzTmlCTk1qazJJREkzTUNCTU16TTBJRE15TmlCTk1qRTJJREkzTUNCTU1UYzRJRE15TmlCTk1Ua3lJREU1TkNCTU1UTTBJREUzTmlJZ2MzUnliMnRsUFNJalptWm1abVptSWlCemRISnZhMlV0ZDJsa2RHZzlJakU0SWlCemRISnZhMlV0YkdsdVpXTmhjRDBpY205MWJtUWlMejRLSUNBOGRHVjRkQ0I0UFNJeU5UWWlJSGs5SWpReU1pSWdabTl1ZEMxbVlXMXBiSGs5SW5ONWMzUmxiUzExYVN3Z0xXRndjR3hsTFhONWMzUmxiU3dnYzJGdWN5MXpaWEpwWmlJZ1ptOXVkQzF6YVhwbFBTSTJPQ0lnWm05dWRDMTNaV2xuYUhROUlqZ3dNQ0lnWm1sc2JEMGlJMlptWm1abVppSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0krUkVGVVFUd3ZkR1Y0ZEQ0S1BDOXpkbWMrIiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn0sIHsic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0ExTVRJZ05URXlJajRLSUNBOGNtVmpkQ0IzYVdSMGFEMGlOVEV5SWlCb1pXbG5hSFE5SWpVeE1pSWdjbmc5SWpFeE1pSWdabWxzYkQwaUl6STFOak5sWWlJdlBnb2dJRHhqYVhKamJHVWdZM2c5SWpJMU5pSWdZM2s5SWpJMU5pSWdjajBpTVRRNElpQm1hV3hzUFNKdWIyNWxJaUJ6ZEhKdmEyVTlJaU5tWm1abVptWWlJSE4wY205clpTMTNhV1IwYUQwaU1qUWlMejRLSUNBOGNHRjBhQ0JrUFNKTk1qVTJJREUwT0NCTU16SXdJREU1TkNCTU1qazJJREkzTUNCTU1qRTJJREkzTUNCTU1Ua3lJREU1TkNCYUlpQm1hV3hzUFNJalptWm1abVptSWk4K0NpQWdQSEJoZEdnZ1pEMGlUVEkxTmlBeE1EZ2dWakUwT0NCTk16SXdJREU1TkNCTU16YzRJREUzTmlCTk1qazJJREkzTUNCTU16TTBJRE15TmlCTk1qRTJJREkzTUNCTU1UYzRJRE15TmlCTk1Ua3lJREU1TkNCTU1UTTBJREUzTmlJZ2MzUnliMnRsUFNJalptWm1abVptSWlCemRISnZhMlV0ZDJsa2RHZzlJakU0SWlCemRISnZhMlV0YkdsdVpXTmhjRDBpY205MWJtUWlMejRLSUNBOGRHVjRkQ0I0UFNJeU5UWWlJSGs5SWpReU1pSWdabTl1ZEMxbVlXMXBiSGs5SW5ONWMzUmxiUzExYVN3Z0xXRndjR3hsTFhONWMzUmxiU3dnYzJGdWN5MXpaWEpwWmlJZ1ptOXVkQzF6YVhwbFBTSTJPQ0lnWm05dWRDMTNaV2xuYUhROUlqZ3dNQ0lnWm1sc2JEMGlJMlptWm1abVppSWdkR1Y0ZEMxaGJtTm9iM0k5SW0xcFpHUnNaU0krUkVGVVFUd3ZkR1Y0ZEQ0S1BDOXpkbWMrIiwgInNpemVzIjogIjUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIn1dfQ==">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .table-container { max-height: calc(100vh - 380px); overflow-y: auto; }
+    thead th { position: sticky; top: 0; z-index: 10; }
+    .pos-chip.active { background-color: #2563eb; color: #ffffff; border-color: #2563eb; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">Data Pemain Sepak Bola</h1>
+        <p class="text-xs text-slate-500">Total <span id="stat-total" class="font-semibold text-slate-700">0</span> pemain • Edit langsung & simpan otomatis di browser</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="installBtn" onclick="installApp()" class="hidden px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg shadow-sm transition">+ Pasang Pintasan</button>
+        <button onclick="openModal()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg shadow-sm transition">+ Tambah Pemain</button>
+        <button onclick="exportExcel()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg shadow-sm transition">Export Excel (.xlsx)</button>
+        <button onclick="exportCSV()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-sm font-medium rounded-lg transition">Export CSV</button>
+        <button onclick="resetFilters()" class="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-sm font-medium rounded-lg transition">Reset Filter</button>
+        <button onclick="resetData()" class="px-3.5 py-2 bg-white hover:bg-red-50 text-red-600 border border-red-200 text-sm font-medium rounded-lg transition" title="Kembalikan ke data awal Excel">Reset Data</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Filter & Search Bar -->
+    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-4 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="lg:col-span-2">
+          <label class="block text-xs font-medium text-slate-500 mb-1">Cari Pemain / Klub / Negara</label>
+          <input type="text" id="searchInput" oninput="renderTable()" placeholder="Ketik nama, klub, atau negara..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+        </div>
+        <!-- Multi-Select Posisi Dropdown -->
+        <div class="relative" id="multiPosWrapper">
+          <label class="block text-xs font-medium text-slate-500 mb-1">Posisi (Bisa pilih banyak)</label>
+          <button type="button" onclick="togglePosDropdown()" id="posDropdownBtn" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white text-left flex items-center justify-between focus:ring-2 focus:ring-blue-500 outline-none">
+            <span id="posDropdownLabel" class="truncate text-slate-700">Semua Posisi</span>
+            <svg class="w-4 h-4 text-slate-400 shrink-0 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="posDropdownMenu" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-30 p-3 space-y-2 max-h-72 overflow-y-auto">
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+              <span class="text-xs font-semibold text-slate-600">Pilih Posisi</span>
+              <div class="flex gap-2">
+                <button type="button" onclick="selectAllPositions()" class="text-xs text-blue-600 hover:underline font-medium">Semua</button>
+                <button type="button" onclick="clearPositions()" class="text-xs text-red-600 hover:underline font-medium">Hapus</button>
+              </div>
+            </div>
+            <div id="posCheckboxList" class="grid grid-cols-2 gap-1.5">
+              <!-- Diisi dinamis oleh JS -->
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-500 mb-1">Status Tim</label>
+          <select id="filterStatus" onchange="renderTable()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="">Semua Status</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-500 mb-1">Urutkan (Sort)</label>
+          <select id="sortBy" onchange="renderTable()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none">
+            <option value="harga-desc">Harga: Termahal → Termurah</option>
+            <option value="harga-asc">Harga: Termurah → Termahal</option>
+            <option value="potMax-desc">Potensi Max: Tertinggi → Terendah</option>
+            <option value="potMax-asc">Potensi Max: Terendah → Tertinggi</option>
+            <option value="potMin-desc">Potensi Min: Tertinggi → Terendah</option>
+            <option value="potMin-asc">Potensi Min: Terendah → Tertinggi</option>
+            <option value="umur-desc">Umur: Tertua → Termuda</option>
+            <option value="umur-asc">Umur: Termuda → Tertua</option>
+            <option value="peringkat-desc">Rating: Tertinggi → Terendah</option>
+            <option value="peringkat-asc">Rating: Terendah → Tertinggi</option>
+            <option value="nama-asc">Nama (A - Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tag Posisi Aktif (Quick Chips) -->
+      <div id="activePosChips" class="hidden flex-wrap items-center gap-1.5 pt-1">
+        <span class="text-xs font-medium text-slate-500 mr-1">Posisi dipilih:</span>
+      </div>
+
+      <!-- Filter Rentang Angka (Min - Max) -->
+      <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Rentang Harga (M)</label>
+          <div class="flex items-center gap-2">
+            <input type="number" step="0.25" id="minHarga" oninput="renderTable()" placeholder="Min" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+            <span class="text-slate-400 text-xs">-</span>
+            <input type="number" step="0.25" id="maxHarga" oninput="renderTable()" placeholder="Max" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Rentang Potensi Max</label>
+          <div class="flex items-center gap-2">
+            <input type="number" id="minPotMax" oninput="renderTable()" placeholder="Min" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+            <span class="text-slate-400 text-xs">-</span>
+            <input type="number" id="maxPotMax" oninput="renderTable()" placeholder="Max" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Rentang Potensi Min</label>
+          <div class="flex items-center gap-2">
+            <input type="number" id="minPotMin" oninput="renderTable()" placeholder="Min" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+            <span class="text-slate-400 text-xs">-</span>
+            <input type="number" id="maxPotMin" oninput="renderTable()" placeholder="Max" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Rentang Umur</label>
+          <div class="flex items-center gap-2">
+            <input type="number" id="minUmur" oninput="renderTable()" placeholder="Min" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+            <span class="text-slate-400 text-xs">-</span>
+            <input type="number" id="maxUmur" oninput="renderTable()" placeholder="Max" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+        </div>
+      </div>
+
+      <!-- Preset Filter Cepat -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-xs font-medium text-slate-500 mr-1">Preset Cepat:</span>
+        <button onclick="applyPreset('harga-desc')" class="px-2.5 py-1 text-xs rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-700 text-slate-700 transition">Harga Termahal</button>
+        <button onclick="applyPreset('harga-asc')" class="px-2.5 py-1 text-xs rounded-full bg-slate-100 hover:bg-blue-100 hover:text-blue-700 text-slate-700 transition">Harga Termurah</button>
+        <button onclick="applyPreset('potMax-desc')" class="px-2.5 py-1 text-xs rounded-full bg-slate-100 hover:bg-emerald-100 hover:text-emerald-700 text-slate-700 transition">Potensi Max Tertinggi</button>
+        <button onclick="applyPreset('potMax-asc')" class="px-2.5 py-1 text-xs rounded-full bg-slate-100 hover:bg-emerald-100 hover:text-emerald-700 text-slate-700 transition">Potensi Max Terendah</button>
+        <button onclick="applyPreset('potMin-desc')" class="px-2.5 py-1 text-xs rounded-full bg-slate-100 hover:bg-teal-100 hover:text-teal-700 text-slate-700 transition">Potensi Min Tertinggi</button>
+        <button onclick="applyPreset('potMin-asc')" class="px-2.5 py-1 text-xs rounded-full bg-slate-100 hover:bg-teal-100 hover:text-teal-700 text-slate-700 transition">Potensi Min Terendah</button>
+        <button onclick="applyPreset('umur-desc')" class="px-2.5 py-1 text-xs rounded-full bg-slate-100 hover:bg-amber-100 hover:text-amber-700 text-slate-700 transition">Umur Tertua</button>
+        <button onclick="applyPreset('umur-asc')" class="px-2.5 py-1 text-xs rounded-full bg-slate-100 hover:bg-amber-100 hover:text-amber-700 text-slate-700 transition">Umur Termuda</button>
+      </div>
+    </div>
+
+    <!-- Stats Summary -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">Ditampilkan</div>
+        <div id="stat-shown" class="text-lg font-bold text-slate-900">0</div>
+      </div>
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">Harga (Min - Max)</div>
+        <div id="stat-harga-range" class="text-sm font-bold text-blue-600 mt-1">0 - 0</div>
+      </div>
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">Potensi Max (Min - Max)</div>
+        <div id="stat-pot-range" class="text-sm font-bold text-emerald-600 mt-1">0 - 0</div>
+      </div>
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+        <div class="text-xs text-slate-500">Umur (Min - Max)</div>
+        <div id="stat-age-range" class="text-sm font-bold text-amber-600 mt-1">0 - 0</div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="table-container overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
+              <th class="px-4 py-3">Nama Pemain</th>
+              <th class="px-4 py-3">Negara</th>
+              <th class="px-4 py-3">Klub</th>
+              <th class="px-3 py-3 text-center">Pos</th>
+              <th class="px-3 py-3 text-center">No.</th>
+              <th class="px-3 py-3 text-center">Rating</th>
+              <th class="px-3 py-3 text-center">Pot Min</th>
+              <th class="px-3 py-3 text-center">Pot Max</th>
+              <th class="px-3 py-3 text-center">Umur</th>
+              <th class="px-3 py-3 text-right">Harga</th>
+              <th class="px-4 py-3">Status Tim</th>
+              <th class="px-4 py-3 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100 text-sm">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Edit / Tambah -->
+  <div id="modal" class="fixed inset-0 bg-slate-900/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h2 id="modalTitle" class="text-lg font-bold text-slate-900">Edit Pemain</h2>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <form id="playerForm" onsubmit="savePlayer(event)" class="p-6 space-y-4">
+        <input type="hidden" id="editId">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Nama Pemain *</label>
+            <input type="text" id="fNama" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Negara</label>
+            <input type="text" id="fNegara" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Klub</label>
+            <input type="text" id="fKlub" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Posisi (pisahkan koma jika >1)</label>
+            <input type="text" id="fPosisi" placeholder="Misal: AMR, AMT" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">No. Punggung</label>
+            <input type="text" id="fNo" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Peringkat (Rating)</label>
+            <input type="number" id="fPeringkat" min="0" max="100" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Umur</label>
+            <input type="number" id="fUmur" min="14" max="50" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Potensial Min</label>
+            <input type="number" id="fPotMin" min="0" max="100" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Potensial Max</label>
+            <input type="number" id="fPotMax" min="0" max="100" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Harga (M)</label>
+            <input type="number" step="0.01" id="fHarga" min="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Status Tim</label>
+            <select id="fStatus" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="Tim pertama">Tim pertama</option>
+              <option value="Dipinjamkan (Pj)">Dipinjamkan (Pj)</option>
+              <option value="Tim cadangan">Tim cadangan</option>
+              <option value="Tim cadangan (Pj)">Tim cadangan (Pj)</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition">Batal</button>
+          <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_DATA = [{"id": 1, "negara": "Aljazair 🇩🇿", "nama": "Badredine BOUANANI", "klub": "Rangers ( RAN )", "posisi": "AMR", "no": "26", "peringkat": 74, "potMin": 74, "potMax": 93, "umur": 21, "harga": 8.75, "status": "Dipinjamkan (Pj)"}, {"id": 2, "negara": "Aljazair 🇩🇿", "nama": "Ibrahim MAZA", "klub": "Leverkusen ( B04 )", "posisi": "AMT", "no": "30", "peringkat": 81, "potMin": 81, "potMax": 98, "umur": 20, "harga": 23.5, "status": "Tim pertama"}, {"id": 3, "negara": "Amerika Serikat 🇺🇸", "nama": "Ricardo PEPI", "klub": "PSV Eindhoven ( PSV )", "posisi": "FT", "no": "9", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 19.0, "status": "Tim pertama"}, {"id": 4, "negara": "Amerika Serikat 🇺🇸", "nama": "Yunus MUSAH", "klub": "AC Milan ( MIL )", "posisi": "GT", "no": "80", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 19.5, "status": "Tim pertama"}, {"id": 5, "negara": "Argentina 🇦🇷", "nama": "Alejandro GARNACHO", "klub": "Aston Villa ( AVL )", "posisi": "AMK", "no": "15", "peringkat": 82, "potMin": 82, "potMax": 97, "umur": 22, "harga": 25.5, "status": "Dipinjamkan (Pj)"}, {"id": 6, "negara": "Argentina 🇦🇷", "nama": "Franco MASTANTUONO", "klub": "Fiorentina ( FIO )", "posisi": "AMR", "no": "30", "peringkat": 79, "potMin": 82, "potMax": 99, "umur": 18, "harga": 21.5, "status": "Tim pertama"}, {"id": 7, "negara": "Argentina 🇦🇷", "nama": "Gianluca PRESTIANNI", "klub": "Benfica ( SLB )", "posisi": "AMR", "no": "25", "peringkat": 78, "potMin": 78, "potMax": 93, "umur": 20, "harga": 15.5, "status": "Tim pertama"}, {"id": 8, "negara": "Argentina 🇦🇷", "nama": "Matías SOULÉ", "klub": "AS Roma ( ROM )", "posisi": "AMR", "no": "18", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 23, "harga": 22.0, "status": "Tim pertama"}, {"id": 9, "negara": "Argentina 🇦🇷", "nama": "Maher CARRIZO", "klub": "Ajax ( AJX )", "posisi": "AMR", "no": "-", "peringkat": 71, "potMin": 71, "potMax": 91, "umur": 20, "harga": 5.25, "status": "Dipinjamkan (Pj)"}, {"id": 10, "negara": "Argentina 🇦🇷", "nama": "Nico PAZ", "klub": "Como ( COM )", "posisi": "AMT", "no": "10", "peringkat": 86, "potMin": 86, "potMax": 99, "umur": 21, "harga": 39.5, "status": "Tim pertama"}, {"id": 11, "negara": "Argentina 🇦🇷", "nama": "Facundo BUONANOTTE", "klub": "Brighton & Hove Albion ( BHA )", "posisi": "AMT", "no": "10", "peringkat": 78, "potMin": 78, "potMax": 98, "umur": 21, "harga": 15.0, "status": "Dipinjamkan (Pj)"}, {"id": 12, "negara": "Argentina 🇦🇷", "nama": "Claudio ECHEVERRI", "klub": "Benfica ( SLB )", "posisi": "AMT", "no": "30", "peringkat": 76, "potMin": 76, "potMax": 91, "umur": 20, "harga": 12.0, "status": "Dipinjamkan (Pj)"}, {"id": 13, "negara": "Argentina 🇦🇷", "nama": "Agustín GIAY", "klub": "Palmeiras ( PAL )", "posisi": "BR", "no": "4", "peringkat": 77, "potMin": 77, "potMax": 93, "umur": 21, "harga": 15.0, "status": "Tim pertama"}, {"id": 14, "negara": "Argentina 🇦🇷", "nama": "Lautaro RIVERO", "klub": "River Plate ( RIV )", "posisi": "BT", "no": "13", "peringkat": 78, "potMin": 78, "potMax": 92, "umur": 22, "harga": 14.0, "status": "Tim pertama"}, {"id": 15, "negara": "Argentina 🇦🇷", "nama": "Máximo PERRONE", "klub": "Como ( COM )", "posisi": "DMT", "no": "5", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 23, "harga": 22.0, "status": "Tim pertama"}, {"id": 16, "negara": "Argentina 🇦🇷", "nama": "Julio SOLER", "klub": "Bournemouth ( BOU )", "posisi": "DMK", "no": "6", "peringkat": 74, "potMin": 74, "potMax": 91, "umur": 21, "harga": 8.75, "status": "Tim pertama"}, {"id": 17, "negara": "Argentina 🇦🇷", "nama": "Mateo DEL BLANCO", "klub": "Strasbourg ( STR )", "posisi": "DMK", "no": "15", "peringkat": 74, "potMin": 74, "potMax": 90, "umur": 22, "harga": 8.75, "status": "Tim pertama"}, {"id": 18, "negara": "Argentina 🇦🇷", "nama": "Equi FERNÁNDEZ", "klub": "Leverkusen ( B04 )", "posisi": "DMT", "no": "6", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 19.5, "status": "Tim pertama"}, {"id": 19, "negara": "Argentina 🇦🇷", "nama": "Lautaro MARTÍNEZ", "klub": "Inter Milan ( INT )", "posisi": "FT", "no": "10", "peringkat": 90, "potMin": 90, "potMax": 92, "umur": 28, "harga": 48.5, "status": "Tim pertama"}, {"id": 20, "negara": "Argentina 🇦🇷", "nama": "Joaquín PANICHELLI", "klub": "Strasbourg ( STR )", "posisi": "FT", "no": "9", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 23, "harga": 21.0, "status": "Tim pertama"}, {"id": 21, "negara": "Argentina 🇦🇷", "nama": "Alejo VÉLIZ", "klub": "Bahia ( BAH )", "posisi": "FT", "no": "9", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 22, "harga": 11.0, "status": "Tim pertama"}, {"id": 22, "negara": "Argentina 🇦🇷", "nama": "Agustín RUBERTO", "klub": "River Plate ( RIV )", "posisi": "FT", "no": "32", "peringkat": 61, "potMin": 72, "potMax": 92, "umur": 20, "harga": 5.0, "status": "Tim pertama"}, {"id": 23, "negara": "Argentina 🇦🇷", "nama": "Santiago CASTRO", "klub": "AS Roma ( ROM )", "posisi": "FT", "no": "12", "peringkat": 81, "potMin": 81, "potMax": 95, "umur": 21, "harga": 22.5, "status": "Tim pertama"}, {"id": 24, "negara": "Argentina 🇦🇷", "nama": "Valentín BARCO", "klub": "Chelsea ( CHE )", "posisi": "GT", "no": "4", "peringkat": 81, "potMin": 81, "potMax": 97, "umur": 21, "harga": 25.0, "status": "Tim pertama"}, {"id": 25, "negara": "Argentina 🇦🇷", "nama": "Alexis MAC ALLISTER", "klub": "Liverpool ( LIV )", "posisi": "GT", "no": "10", "peringkat": 89, "potMin": 89, "potMax": 90, "umur": 27, "harga": 44.5, "status": "Tim pertama"}, {"id": 26, "negara": "Argentina 🇦🇷", "nama": "Enzo FERNÁNDEZ", "klub": "Manchester City ( MCI )", "posisi": "GT", "no": "17", "peringkat": 89, "potMin": 89, "potMax": 92, "umur": 25, "harga": 50.0, "status": "Tim pertama"}, {"id": 27, "negara": "Austria 🇦🇹", "nama": "Samson BAIDOO", "klub": "RC Lens ( RCL )", "posisi": "BT", "no": "6", "peringkat": 75, "potMin": 75, "potMax": 90, "umur": 22, "harga": 11.5, "status": "Tim pertama"}, {"id": 28, "negara": "Austria 🇦🇹", "nama": "Paul WANNER", "klub": "PSV Eindhoven ( PSV )", "posisi": "GT", "no": "10", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 20, "harga": 16.5, "status": "Tim pertama"}, {"id": 29, "negara": "Belanda 🇳🇱", "nama": "Ernest POKU", "klub": "Beşiktaş ( BJK )", "posisi": "AMR", "no": "17", "peringkat": 81, "potMin": 81, "potMax": 95, "umur": 22, "harga": 19.0, "status": "Dipinjamkan (Pj)"}, {"id": 30, "negara": "Belanda 🇳🇱", "nama": "Jayden ADDAI", "klub": "Como ( COM )", "posisi": "AMR", "no": "42", "peringkat": 73, "potMin": 74, "potMax": 94, "umur": 20, "harga": 7.25, "status": "Tim pertama"}, {"id": 31, "negara": "Belanda 🇳🇱", "nama": "Xavi SIMONS", "klub": "Tottenham ( TOT )", "posisi": "AMT", "no": "7", "peringkat": 86, "potMin": 86, "potMax": 95, "umur": 23, "harga": 37.5, "status": "Tim pertama"}, {"id": 32, "negara": "Belanda 🇳🇱", "nama": "Antoni MILAMBO", "klub": "Brentford ( BRE )", "posisi": "AMT", "no": "17", "peringkat": 76, "potMin": 76, "potMax": 94, "umur": 21, "harga": 11.5, "status": "Tim pertama"}, {"id": 33, "negara": "Belanda 🇳🇱", "nama": "Aaron BOUWMAN", "klub": "Ajax ( AJX )", "posisi": "BT", "no": "30", "peringkat": 67, "potMin": 76, "potMax": 96, "umur": 18, "harga": 6.25, "status": "Tim pertama"}, {"id": 34, "negara": "Belanda 🇳🇱", "nama": "Jorrel HATO", "klub": "Chelsea ( CHE )", "posisi": "BK", "no": "21", "peringkat": 81, "potMin": 81, "potMax": 94, "umur": 20, "harga": 23.5, "status": "Tim pertama"}, {"id": 35, "negara": "Belanda 🇳🇱", "nama": "Ryan GRAVENBERCH", "klub": "Liverpool ( LIV )", "posisi": "DMT", "no": "38", "peringkat": 86, "potMin": 86, "potMax": 93, "umur": 24, "harga": 45.5, "status": "Tim pertama"}, {"id": 36, "negara": "Belanda 🇳🇱", "nama": "Givairo READ", "klub": "Feyenoord ( FEY )", "posisi": "DMR", "no": "26", "peringkat": 79, "potMin": 79, "potMax": 91, "umur": 20, "harga": 18.0, "status": "Tim pertama"}, {"id": 37, "negara": "Belanda 🇳🇱", "nama": "Jurriën TIMBER", "klub": "Arsenal ( ARS )", "posisi": "BR", "no": "12", "peringkat": 87, "potMin": 87, "potMax": 90, "umur": 25, "harga": 40.0, "status": "Tim pertama"}, {"id": 38, "negara": "Belanda 🇳🇱", "nama": "Ryan FLAMINGO", "klub": "PSV Eindhoven ( PSV )", "posisi": "BT", "no": "6", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 19.5, "status": "Tim pertama"}, {"id": 39, "negara": "Belanda 🇳🇱", "nama": "Emanuel EMEGHA", "klub": "Chelsea ( CHE )", "posisi": "FT", "no": "22", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 19.5, "status": "Tim pertama"}, {"id": 40, "negara": "Belanda 🇳🇱", "nama": "Robin ROEFS", "klub": "Sunderland ( SUN )", "posisi": "GK", "no": "22", "peringkat": 81, "potMin": 81, "potMax": 92, "umur": 23, "harga": 24.0, "status": "Tim pertama"}, {"id": 41, "negara": "Belanda 🇳🇱", "nama": "Gjivai ZECHIËL", "klub": "Feyenoord ( FEY )", "posisi": "GT", "no": "8", "peringkat": 74, "potMin": 74, "potMax": 90, "umur": 22, "harga": 8.5, "status": "Tim pertama"}, {"id": 42, "negara": "Belanda 🇳🇱", "nama": "Luciano VALENTE", "klub": "Feyenoord ( FEY )", "posisi": "GT", "no": "10", "peringkat": 79, "potMin": 79, "potMax": 93, "umur": 22, "harga": 16.5, "status": "Tim pertama"}, {"id": 43, "negara": "Belgia 🇧🇪", "nama": "Jérémy DOKU", "klub": "Manchester City ( MCI )", "posisi": "AMK", "no": "11", "peringkat": 87, "potMin": 87, "potMax": 94, "umur": 24, "harga": 43.0, "status": "Tim pertama"}, {"id": 44, "negara": "Belgia 🇧🇪", "nama": "Samuel MBANGULA", "klub": "Bologna ( BOL )", "posisi": "AMK", "no": "24", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 22, "harga": 11.0, "status": "Dipinjamkan (Pj)"}, {"id": 45, "negara": "Belgia 🇧🇪", "nama": "Mika GODTS", "klub": "Paris Saint Germain ( PSG )", "posisi": "AMK", "no": "22", "peringkat": 79, "potMin": 79, "potMax": 94, "umur": 21, "harga": 19.0, "status": "Tim pertama"}, {"id": 46, "negara": "Belgia 🇧🇪", "nama": "Malick FOFANA", "klub": "Sunderland ( SUN )", "posisi": "AMK", "no": "39", "peringkat": 81, "potMin": 81, "potMax": 93, "umur": 21, "harga": 22.5, "status": "Tim pertama"}, {"id": 47, "negara": "Belgia 🇧🇪", "nama": "Julien DURANVILLE", "klub": "Lyon ( OL )", "posisi": "AMK", "no": "24", "peringkat": 71, "potMin": 71, "potMax": 90, "umur": 20, "harga": 5.25, "status": "Tim pertama"}, {"id": 48, "negara": "Belgia 🇧🇪", "nama": "Johan BAKAYOKO", "klub": "RB Leipzig ( RBL )", "posisi": "AMR", "no": "11", "peringkat": 82, "potMin": 82, "potMax": 91, "umur": 23, "harga": 23.0, "status": "Tim pertama"}, {"id": 49, "negara": "Belgia 🇧🇪", "nama": "Nathan DE CAT", "klub": "TSG Hoffenheim ( TSG )", "posisi": "DMT", "no": "17", "peringkat": 75, "potMin": 82, "potMax": 98, "umur": 17, "harga": 21.0, "status": "Tim pertama"}, {"id": 50, "negara": "Belgia 🇧🇪", "nama": "Roméo LAVIA", "klub": "Chelsea ( CHE )", "posisi": "DMT", "no": "45", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 22, "harga": 18.0, "status": "Tim pertama"}, {"id": 51, "negara": "Belgia 🇧🇪", "nama": "Arthur VERMEEREN", "klub": "RB Leipzig ( RBL )", "posisi": "DMT", "no": "6", "peringkat": 78, "potMin": 78, "potMax": 93, "umur": 21, "harga": 19.0, "status": "Dipinjamkan (Pj)"}, {"id": 52, "negara": "Belgia 🇧🇪", "nama": "Zeno DEBAST", "klub": "Sporting CP ( SCP )", "posisi": "BT", "no": "6", "peringkat": 81, "potMin": 81, "potMax": 92, "umur": 22, "harga": 19.0, "status": "Tim pertama"}, {"id": 53, "negara": "Belgia 🇧🇪", "nama": "Joaquin SEYS", "klub": "Club Brugge ( FCB )", "posisi": "DMK", "no": "65", "peringkat": 79, "potMin": 79, "potMax": 91, "umur": 21, "harga": 16.5, "status": "Tim pertama"}, {"id": 54, "negara": "Belgia 🇧🇪", "nama": "Amadou ONANA", "klub": "Aston Villa ( AVL )", "posisi": "DMT", "no": "24", "peringkat": 85, "potMin": 85, "potMax": 91, "umur": 24, "harga": 34.5, "status": "Tim pertama"}, {"id": 55, "negara": "Belgia 🇧🇪", "nama": "Lucas STASSIN", "klub": "Sevilla ( SEV )", "posisi": "FT", "no": "19", "peringkat": 76, "potMin": 76, "potMax": 93, "umur": 21, "harga": 11.5, "status": "Dipinjamkan (Pj)"}, {"id": 56, "negara": "Belgia 🇧🇪", "nama": "Mike PENDERS", "klub": "Chelsea ( CHE )", "posisi": "GK", "no": "39", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 20, "harga": 20.5, "status": "Tim pertama"}, {"id": 57, "negara": "Belgia 🇧🇪", "nama": "Lucca BRUGHMANS", "klub": "Liverpool ( LIV )", "posisi": "GK", "no": "13", "peringkat": 67, "potMin": 73, "potMax": 93, "umur": 18, "harga": 6.5, "status": "Dipinjamkan (Pj)"}, {"id": 58, "negara": "Belgia 🇧🇪", "nama": "Senne LAMMENS", "klub": "Manchester United ( MUN )", "posisi": "GK", "no": "1", "peringkat": 83, "potMin": 83, "potMax": 93, "umur": 24, "harga": 29.5, "status": "Tim pertama"}, {"id": 59, "negara": "Belgia 🇧🇪", "nama": "Noah FERNANDEZ", "klub": "PSV Eindhoven ( PSV )", "posisi": "GT", "no": "31", "peringkat": 68, "potMin": 71, "potMax": 91, "umur": 18, "harga": 6.75, "status": "Tim pertama"}, {"id": 60, "negara": "Bosnia dan Herzegovina 🇧🇦", "nama": "Kerim ALAJBEGOVIĆ", "klub": "Juventus ( JUV )", "posisi": "AMK", "no": "43", "peringkat": 76, "potMin": 85, "potMax": 99, "umur": 18, "harga": 23.5, "status": "Tim pertama"}, {"id": 61, "negara": "Brasil 🇧🇷", "nama": "Vinícius JÚNIOR", "klub": "Real Madrid ( RMA )", "posisi": "AMK", "no": "7", "peringkat": 92, "potMin": 92, "potMax": 95, "umur": 25, "harga": 75.0, "status": "Tim pertama"}, {"id": 62, "negara": "Brasil 🇧🇷", "nama": "Henrique PEDRO", "klub": "Zenit Saint Petersburg ( ZEN )", "posisi": "AMK", "no": "20", "peringkat": 76, "potMin": 76, "potMax": 94, "umur": 20, "harga": 12.0, "status": "Tim pertama"}, {"id": 63, "negara": "Brasil 🇧🇷", "nama": "Robinho JUNIOR", "klub": "Genoa ( GEN )", "posisi": "AMK", "no": "30", "peringkat": 57, "potMin": 77, "potMax": 97, "umur": 18, "harga": 4.75, "status": "Dipinjamkan (Pj)"}, {"id": 64, "negara": "Brasil 🇧🇷", "nama": "Maycon CARDOZO", "klub": "Bayern München ( BAY )", "posisi": "AMK", "no": "49", "peringkat": 57, "potMin": 74, "potMax": 94, "umur": 17, "harga": 3.0, "status": "Tim pertama"}, {"id": 65, "negara": "Brasil 🇧🇷", "nama": "Willian ESTÊVÃO", "klub": "Chelsea ( CHE )", "posisi": "AMR", "no": "41", "peringkat": 84, "potMin": 84, "potMax": 99, "umur": 19, "harga": 39.0, "status": "Tim pertama"}, {"id": 66, "negara": "Brasil 🇧🇷", "nama": "Moreira SÁVIO", "klub": "Tottenham ( TOT )", "posisi": "AMR", "no": "17", "peringkat": 82, "potMin": 82, "potMax": 94, "umur": 22, "harga": 25.0, "status": "Tim pertama"}, {"id": 67, "negara": "Brasil 🇧🇷", "nama": "Elias ALLAN", "klub": "Manchester City ( MCI )", "posisi": "AMR", "no": "37", "peringkat": 78, "potMin": 78, "potMax": 93, "umur": 22, "harga": 15.0, "status": "Tim pertama"}, {"id": 68, "negara": "Brasil 🇧🇷", "nama": "William GOMES", "klub": "FC Porto ( FCP )", "posisi": "AMR", "no": "7", "peringkat": 78, "potMin": 78, "potMax": 91, "umur": 20, "harga": 16.0, "status": "Tim pertama"}, {"id": 69, "negara": "Brasil 🇧🇷", "nama": "Vitor RAYAN", "klub": "Bournemouth ( BOU )", "posisi": "AMR", "no": "37", "peringkat": 81, "potMin": 81, "potMax": 91, "umur": 19, "harga": 27.5, "status": "Tim pertama"}, {"id": 70, "negara": "Brasil 🇧🇷", "nama": "Goes RODRYGO", "klub": "Real Madrid ( RMA )", "posisi": "AMR", "no": "11", "peringkat": 87, "potMin": 87, "potMax": 90, "umur": 25, "harga": 42.0, "status": "Tim pertama"}, {"id": 71, "negara": "Brasil 🇧🇷", "nama": "Matheus ALVES", "klub": "CSKA Moscow ( CSK )", "posisi": "AMT", "no": "7", "peringkat": 73, "potMin": 73, "potMax": 90, "umur": 21, "harga": 7.0, "status": "Tim pertama"}, {"id": 72, "negara": "Brasil 🇧🇷", "nama": "Denner EVANGELISTA", "klub": "Chelsea ( CHE )", "posisi": "DMK", "no": "35", "peringkat": 52, "potMin": 82, "potMax": 99, "umur": 18, "harga": 7.5, "status": "Tim pertama"}, {"id": 73, "negara": "Brasil 🇧🇷", "nama": "J P CHERMONT", "klub": "Santos ( SFC )", "posisi": "DMR", "no": "44", "peringkat": 68, "potMin": 77, "potMax": 97, "umur": 19, "harga": 6.5, "status": "Dipinjamkan (Pj)"}, {"id": 74, "negara": "Brasil 🇧🇷", "nama": "Zé LUCAS", "klub": "Cruzeiro ( CRZ )", "posisi": "DMT", "no": "5", "peringkat": 67, "potMin": 75, "potMax": 95, "umur": 17, "harga": 6.75, "status": "Tim pertama"}, {"id": 75, "negara": "Brasil 🇧🇷", "nama": "França WESLEY", "klub": "AS Roma ( ROM )", "posisi": "DMR", "no": "43", "peringkat": 84, "potMin": 84, "potMax": 94, "umur": 22, "harga": 30.5, "status": "Tim pertama"}, {"id": 76, "negara": "Brasil 🇧🇷", "nama": "Vitor REIS", "klub": "Manchester City ( MCI )", "posisi": "BT", "no": "22", "peringkat": 78, "potMin": 78, "potMax": 93, "umur": 20, "harga": 20.5, "status": "Tim pertama"}, {"id": 77, "negara": "Brasil 🇧🇷", "nama": "Lucas BERALDO", "klub": "Paris Saint Germain ( PSG )", "posisi": "BT", "no": "4", "peringkat": 81, "potMin": 81, "potMax": 93, "umur": 22, "harga": 23.0, "status": "Tim pertama"}, {"id": 78, "negara": "Brasil 🇧🇷", "nama": "Jair CUNHA", "klub": "Nottingham Forest ( NFO )", "posisi": "BT", "no": "23", "peringkat": 75, "potMin": 75, "potMax": 92, "umur": 21, "harga": 12.0, "status": "Tim pertama"}, {"id": 79, "negara": "Brasil 🇧🇷", "nama": "Kauã PRATES", "klub": "Dortmund ( BVB )", "posisi": "DMK", "no": "36", "peringkat": 60, "potMin": 72, "potMax": 92, "umur": 17, "harga": 1.5, "status": "Tim pertama"}, {"id": 80, "negara": "Brasil 🇧🇷", "nama": "Gabriel MAGALHÃES", "klub": "Arsenal ( ARS )", "posisi": "BT", "no": "6", "peringkat": 89, "potMin": 89, "potMax": 91, "umur": 28, "harga": 46.5, "status": "Tim pertama"}, {"id": 81, "negara": "Brasil 🇧🇷", "nama": "Corrêa MARQUINHOS", "klub": "Paris Saint Germain ( PSG )", "posisi": "BT", "no": "5", "peringkat": 90, "potMin": 90, "potMax": 91, "umur": 32, "harga": 27.5, "status": "Tim pertama"}, {"id": 82, "negara": "Brasil 🇧🇷", "nama": "Gabriel MARTINELLI", "klub": "Al Hilal ( HIL )", "posisi": "FK", "no": "7", "peringkat": 86, "potMin": 86, "potMax": 92, "umur": 24, "harga": 34.5, "status": "Tim pertama"}, {"id": 83, "negara": "Brasil 🇧🇷", "nama": "João PEDRO", "klub": "Chelsea ( CHE )", "posisi": "FT", "no": "9", "peringkat": 86, "potMin": 86, "potMax": 92, "umur": 24, "harga": 36.0, "status": "Tim pertama"}, {"id": 84, "negara": "Brasil 🇧🇷", "nama": "Vitor ROQUE", "klub": "Palmeiras ( PAL )", "posisi": "FT", "no": "9", "peringkat": 79, "potMin": 79, "potMax": 92, "umur": 20, "harga": 20.0, "status": "Tim pertama"}, {"id": 85, "negara": "Brasil 🇧🇷", "nama": "Felipe ENDRICK", "klub": "Real Madrid ( RMA )", "posisi": "FT", "no": "9", "peringkat": 81, "potMin": 81, "potMax": 96, "umur": 19, "harga": 26.0, "status": "Tim pertama"}, {"id": 86, "negara": "Brasil 🇧🇷", "nama": "Gui NEGÃO", "klub": "Corinthians ( COR )", "posisi": "FT", "no": "56", "peringkat": 63, "potMin": 78, "potMax": 98, "umur": 18, "harga": 8.0, "status": "Tim cadangan"}, {"id": 87, "negara": "Brasil 🇧🇷", "nama": "Breno BIDON", "klub": "Corinthians ( COR )", "posisi": "GT", "no": "7", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 20, "harga": 13.0, "status": "Tim pertama"}, {"id": 88, "negara": "Brasil 🇧🇷", "nama": "Andrey SANTOS", "klub": "Manchester United ( MUN )", "posisi": "GT", "no": "17", "peringkat": 82, "potMin": 82, "potMax": 94, "umur": 22, "harga": 26.5, "status": "Tim pertama"}, {"id": 89, "negara": "Brasil 🇧🇷", "nama": "Bruno GUIMARÃES", "klub": "Arsenal ( ARS )", "posisi": "GT", "no": "39", "peringkat": 89, "potMin": 89, "potMax": 90, "umur": 28, "harga": 37.5, "status": "Tim pertama"}, {"id": 90, "negara": "Denmark 🇩🇰", "nama": "Patrick DORGU", "klub": "Manchester United ( MUN )", "posisi": "AMK", "no": "13", "peringkat": 79, "potMin": 79, "potMax": 91, "umur": 21, "harga": 18.0, "status": "Tim pertama"}, {"id": 91, "negara": "Denmark 🇩🇰", "nama": "Mika BIERETH", "klub": "AS Monaco ( ASM )", "posisi": "FT", "no": "14", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 19.5, "status": "Tim pertama"}, {"id": 92, "negara": "Denmark 🇩🇰", "nama": "William OSULA", "klub": "Newcastle United ( NEW )", "posisi": "FT", "no": "10", "peringkat": 78, "potMin": 78, "potMax": 90, "umur": 22, "harga": 11.5, "status": "Tim pertama"}, {"id": 93, "negara": "Denmark 🇩🇰", "nama": "Victor FROHOLDT", "klub": "FC Porto ( FCP )", "posisi": "GT", "no": "8", "peringkat": 82, "potMin": 82, "potMax": 93, "umur": 20, "harga": 32.5, "status": "Tim pertama"}, {"id": 94, "negara": "Ekuador 🇪🇨", "nama": "Kendry PÁEZ", "klub": "Chelsea ( CHE )", "posisi": "AMT", "no": "32", "peringkat": 76, "potMin": 76, "potMax": 95, "umur": 19, "harga": 12.5, "status": "Tim pertama"}, {"id": 95, "negara": "Ekuador 🇪🇨", "nama": "Joel ORDÓÑEZ", "klub": "Club Brugge ( FCB )", "posisi": "BT", "no": "4", "peringkat": 81, "potMin": 81, "potMax": 95, "umur": 22, "harga": 24.5, "status": "Tim pertama"}, {"id": 96, "negara": "Ekuador 🇪🇨", "nama": "Moisés CAICEDO", "klub": "Chelsea ( CHE )", "posisi": "DMT", "no": "25", "peringkat": 88, "potMin": 88, "potMax": 94, "umur": 24, "harga": 54.0, "status": "Tim pertama"}, {"id": 97, "negara": "Ekuador 🇪🇨", "nama": "Piero HINCAPIÉ", "klub": "Arsenal ( ARS )", "posisi": "BT", "no": "5", "peringkat": 86, "potMin": 86, "potMax": 92, "umur": 24, "harga": 36.0, "status": "Tim pertama"}, {"id": 98, "negara": "Gambia 🇬🇲", "nama": "Yankuba MINTEH", "klub": "Brighton & Hove Albion ( BHA )", "posisi": "AMR", "no": "11", "peringkat": 82, "potMin": 82, "potMax": 95, "umur": 21, "harga": 28.5, "status": "Tim pertama"}, {"id": 99, "negara": "Georgia 🇬🇪", "nama": "Khvicha KVARATSKHELIA", "klub": "Paris Saint Germain ( PSG )", "posisi": "AMK", "no": "7", "peringkat": 90, "potMin": 90, "potMax": 94, "umur": 25, "harga": 59.0, "status": "Tim pertama"}, {"id": 100, "negara": "Georgia 🇬🇪", "nama": "Saba KHAREBASHVILI", "klub": "İstanbul Başakşehir ( IB )", "posisi": "DMK", "no": "38", "peringkat": 65, "potMin": 74, "potMax": 94, "umur": 17, "harga": 4.0, "status": "Tim pertama"}, {"id": 101, "negara": "Ghana 🇬🇭", "nama": "Ibrahim OSMAN", "klub": "Brighton & Hove Albion ( BHA )", "posisi": "AMK", "no": "15", "peringkat": 73, "potMin": 73, "potMax": 90, "umur": 21, "harga": 7.25, "status": "Tim pertama"}, {"id": 102, "negara": "Ghana 🇬🇭", "nama": "Ernest NUAMAH", "klub": "Lyon ( OL )", "posisi": "AMR", "no": "7", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 22, "harga": 15.0, "status": "Tim pertama"}, {"id": 103, "negara": "Ghana 🇬🇭", "nama": "Caleb YIRENKYI", "klub": "Coventry City ( COV )", "posisi": "GT", "no": "6", "peringkat": 76, "potMin": 76, "potMax": 96, "umur": 20, "harga": 12.5, "status": "Tim pertama"}, {"id": 104, "negara": "Guinea 🇬🇳", "nama": "Ilaix MORIBA", "klub": "Celta Vigo ( CEL )", "posisi": "GT", "no": "6", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 19.5, "status": "Tim pertama"}, {"id": 105, "negara": "Guinea-Bissau 🇬🇼", "nama": "Franculino DJÚ", "klub": "Trabzonspor ( TS )", "posisi": "FT", "no": "9", "peringkat": 79, "potMin": 79, "potMax": 94, "umur": 22, "harga": 19.0, "status": "Tim pertama"}, {"id": 106, "negara": "Hongaria 🇭🇺", "nama": "Dominik SZOBOSZLAI", "klub": "Liverpool ( LIV )", "posisi": "AMT", "no": "8", "peringkat": 89, "potMin": 89, "potMax": 92, "umur": 25, "harga": 50.0, "status": "Tim pertama"}, {"id": 107, "negara": "Hongaria 🇭🇺", "nama": "Milos KERKEZ", "klub": "Liverpool ( LIV )", "posisi": "DMK", "no": "6", "peringkat": 82, "potMin": 82, "potMax": 96, "umur": 22, "harga": 26.5, "status": "Tim pertama"}, {"id": 108, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Jamie GITTENS", "klub": "Chelsea ( CHE )", "posisi": "AMK", "no": "11", "peringkat": 81, "potMin": 81, "potMax": 97, "umur": 21, "harga": 24.0, "status": "Tim pertama"}, {"id": 109, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Mikey MOORE", "klub": "Köln ( KOE )", "posisi": "AMK", "no": "47", "peringkat": 76, "potMin": 77, "potMax": 97, "umur": 18, "harga": 13.0, "status": "Dipinjamkan (Pj)"}, {"id": 110, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Jeremy MONGA", "klub": "Manchester City ( MCI )", "posisi": "AMK", "no": "12", "peringkat": 68, "potMin": 79, "potMax": 99, "umur": 17, "harga": 6.75, "status": "Dipinjamkan (Pj)"}, {"id": 111, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Rio NGUMOHA", "klub": "Liverpool ( LIV )", "posisi": "AMK", "no": "73", "peringkat": 73, "potMin": 73, "potMax": 91, "umur": 17, "harga": 14.5, "status": "Tim pertama"}, {"id": 112, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Max DOWMAN", "klub": "Arsenal ( ARS )", "posisi": "AMR", "no": "56", "peringkat": 68, "potMin": 81, "potMax": 99, "umur": 16, "harga": 20.5, "status": "Tim pertama"}, {"id": 113, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Ryan KAVUMA-MCQUEEN", "klub": "Chelsea ( CHE )", "posisi": "AMR", "no": "25", "peringkat": 44, "potMin": 77, "potMax": 97, "umur": 17, "harga": 7.5, "status": "Dipinjamkan (Pj)"}, {"id": 114, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Bukayo SAKA", "klub": "Arsenal ( ARS )", "posisi": "AMR", "no": "7", "peringkat": 90, "potMin": 90, "potMax": 97, "umur": 24, "harga": 65.5, "status": "Tim pertama"}, {"id": 115, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Ryan MCAIDOO", "klub": "Manchester City ( MCI )", "posisi": "AMR", "no": "56", "peringkat": 57, "potMin": 73, "potMax": 93, "umur": 18, "harga": 11.0, "status": "Tim pertama"}, {"id": 116, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Tyler DIBLING", "klub": "Everton ( EVE )", "posisi": "AMR", "no": "20", "peringkat": 76, "potMin": 76, "potMax": 93, "umur": 20, "harga": 12.5, "status": "Tim pertama"}, {"id": 117, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Mason GREENWOOD", "klub": "Fenerbahçe ( FB )", "posisi": "AMR", "no": "11", "peringkat": 86, "potMin": 86, "potMax": 92, "umur": 24, "harga": 34.5, "status": "Tim pertama"}, {"id": 118, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Noni MADUEKE", "klub": "Arsenal ( ARS )", "posisi": "AMR", "no": "20", "peringkat": 84, "potMin": 84, "potMax": 90, "umur": 24, "harga": 27.5, "status": "Tim pertama"}, {"id": 119, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Ethan NWANERI", "klub": "Dortmund ( BVB )", "posisi": "AMT", "no": "18", "peringkat": 76, "potMin": 80, "potMax": 99, "umur": 19, "harga": 15.5, "status": "Dipinjamkan (Pj)"}, {"id": 120, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Jude BELLINGHAM", "klub": "Real Madrid ( RMA )", "posisi": "AMT", "no": "5", "peringkat": 92, "potMin": 92, "potMax": 99, "umur": 23, "harga": 90.5, "status": "Tim pertama"}, {"id": 121, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Morgan ROGERS", "klub": "Chelsea ( CHE )", "posisi": "AMT", "no": "17", "peringkat": 87, "potMin": 87, "potMax": 97, "umur": 23, "harga": 45.5, "status": "Tim pertama"}, {"id": 122, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Harry HOWELL", "klub": "Brighton & Hove Albion ( BHA )", "posisi": "AMT", "no": "20", "peringkat": 57, "potMin": 75, "potMax": 95, "umur": 18, "harga": 7.5, "status": "Dipinjamkan (Pj)"}, {"id": 123, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Cole PALMER", "klub": "Chelsea ( CHE )", "posisi": "AMT", "no": "10", "peringkat": 89, "potMin": 89, "potMax": 95, "umur": 24, "harga": 53.0, "status": "Tim pertama"}, {"id": 124, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Lucá WILLIAMS-BARNETT", "klub": "Tottenham ( TOT )", "posisi": "AMT", "no": "68", "peringkat": 44, "potMin": 74, "potMax": 94, "umur": 17, "harga": 5.0, "status": "Tim pertama"}, {"id": 125, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Josh KING", "klub": "Fulham ( FUL )", "posisi": "AMT", "no": "24", "peringkat": 76, "potMin": 76, "potMax": 94, "umur": 19, "harga": 13.0, "status": "Tim pertama"}, {"id": 126, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Phil FODEN", "klub": "Manchester City ( MCI )", "posisi": "AMT", "no": "47", "peringkat": 89, "potMin": 89, "potMax": 92, "umur": 26, "harga": 48.5, "status": "Tim pertama"}, {"id": 127, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Harvey ELLIOTT", "klub": "Liverpool ( LIV )", "posisi": "AMT", "no": "10", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 18.5, "status": "Dipinjamkan (Pj)"}, {"id": 128, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Nico O'REILLY", "klub": "Manchester City ( MCI )", "posisi": "DMK", "no": "33", "peringkat": 84, "potMin": 84, "potMax": 99, "umur": 21, "harga": 35.5, "status": "Tim pertama"}, {"id": 129, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Ayden HEAVEN", "klub": "Manchester United ( MUN )", "posisi": "BT", "no": "26", "peringkat": 75, "potMin": 76, "potMax": 96, "umur": 19, "harga": 13.0, "status": "Tim pertama"}, {"id": 130, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Lewis HALL", "klub": "Newcastle United ( NEW )", "posisi": "DMK", "no": "3", "peringkat": 82, "potMin": 82, "potMax": 95, "umur": 21, "harga": 28.0, "status": "Tim pertama"}, {"id": 131, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Kaden BRAITHWAITE", "klub": "Manchester City ( MCI )", "posisi": "BT", "no": "61", "peringkat": 52, "potMin": 74, "potMax": 94, "umur": 18, "harga": 4.5, "status": "Tim pertama"}, {"id": 132, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Levi COLWILL", "klub": "Chelsea ( CHE )", "posisi": "BT", "no": "6", "peringkat": 84, "potMin": 84, "potMax": 94, "umur": 23, "harga": 29.0, "status": "Tim pertama"}, {"id": 133, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Adam WHARTON", "klub": "Crystal Palace ( CRY )", "posisi": "DMT", "no": "20", "peringkat": 84, "potMin": 84, "potMax": 94, "umur": 22, "harga": 33.0, "status": "Tim pertama"}, {"id": 134, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Tino LIVRAMENTO", "klub": "Newcastle United ( NEW )", "posisi": "DMR", "no": "2", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 23, "harga": 24.5, "status": "Tim pertama"}, {"id": 135, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Archie GRAY", "klub": "Tottenham ( TOT )", "posisi": "DMT", "no": "14", "peringkat": 79, "potMin": 79, "potMax": 92, "umur": 20, "harga": 20.0, "status": "Tim pertama"}, {"id": 136, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Rico LEWIS", "klub": "Manchester City ( MCI )", "posisi": "BR", "no": "82", "peringkat": 81, "potMin": 81, "potMax": 91, "umur": 21, "harga": 20.0, "status": "Tim pertama"}, {"id": 137, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Jarell QUANSAH", "klub": "Leverkusen ( B04 )", "posisi": "BT", "no": "4", "peringkat": 81, "potMin": 81, "potMax": 91, "umur": 23, "harga": 23.0, "status": "Tim pertama"}, {"id": 138, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Trent ALEXANDER-ARNOLD", "klub": "Real Madrid ( RMA )", "posisi": "DMR", "no": "12", "peringkat": 89, "potMin": 89, "potMax": 91, "umur": 27, "harga": 45.0, "status": "Tim pertama"}, {"id": 139, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Reece JAMES", "klub": "Chelsea ( CHE )", "posisi": "DMR", "no": "24", "peringkat": 87, "potMin": 87, "potMax": 90, "umur": 26, "harga": 37.5, "status": "Tim pertama"}, {"id": 140, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Shumaira MHEUKA", "klub": "Chelsea ( CHE )", "posisi": "FT", "no": "29", "peringkat": 60, "potMin": 72, "potMax": 92, "umur": 18, "harga": 9.5, "status": "Dipinjamkan (Pj)"}, {"id": 141, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Brian MADJO", "klub": "Aston Villa ( AVL )", "posisi": "FT", "no": "39", "peringkat": 61, "potMin": 72, "potMax": 92, "umur": 17, "harga": 5.25, "status": "Tim pertama"}, {"id": 142, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "J J GABRIEL", "klub": "Manchester United ( MUN )", "posisi": "FT", "no": "77", "peringkat": 52, "potMin": 76, "potMax": 96, "umur": 15, "harga": 12.0, "status": "Tim pertama"}, {"id": 143, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Igor TYJON", "klub": "Arsenal ( ARS )", "posisi": "FT", "no": "38", "peringkat": 44, "potMin": 77, "potMax": 97, "umur": 18, "harga": 4.5, "status": "Tim pertama"}, {"id": 144, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Harrison ARMSTRONG", "klub": "Everton ( EVE )", "posisi": "GT", "no": "45", "peringkat": 73, "potMin": 73, "potMax": 91, "umur": 19, "harga": 7.25, "status": "Tim pertama"}, {"id": 145, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Reggie WALSH", "klub": "Chelsea ( CHE )", "posisi": "GT", "no": "10", "peringkat": 57, "potMin": 78, "potMax": 98, "umur": 17, "harga": 7.75, "status": "Dipinjamkan (Pj)"}, {"id": 146, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Lewis MILEY", "klub": "Newcastle United ( NEW )", "posisi": "GT", "no": "67", "peringkat": 78, "potMin": 78, "potMax": 92, "umur": 20, "harga": 16.0, "status": "Tim pertama"}, {"id": 147, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Jobe BELLINGHAM", "klub": "Dortmund ( BVB )", "posisi": "GT", "no": "7", "peringkat": 79, "potMin": 79, "potMax": 90, "umur": 20, "harga": 17.5, "status": "Tim pertama"}, {"id": 148, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Jack HINSHELWOOD", "klub": "Brighton & Hove Albion ( BHA )", "posisi": "GT", "no": "8", "peringkat": 81, "potMin": 81, "potMax": 98, "umur": 21, "harga": 22.5, "status": "Tim pertama"}, {"id": 149, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Alex SCOTT", "klub": "Bournemouth ( BOU )", "posisi": "GT", "no": "8", "peringkat": 82, "potMin": 82, "potMax": 93, "umur": 22, "harga": 24.5, "status": "Tim pertama"}, {"id": 150, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Myles LEWIS-SKELLY", "klub": "Arsenal ( ARS )", "posisi": "GT", "no": "49", "peringkat": 81, "potMin": 81, "potMax": 96, "umur": 19, "harga": 27.5, "status": "Tim pertama"}, {"id": 151, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Kobbie MAINOO", "klub": "Manchester United ( MUN )", "posisi": "GT", "no": "37", "peringkat": 84, "potMin": 84, "potMax": 97, "umur": 21, "harga": 34.0, "status": "Tim pertama"}, {"id": 152, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Elliot ANDERSON", "klub": "Manchester City ( MCI )", "posisi": "GT", "no": "5", "peringkat": 86, "potMin": 86, "potMax": 95, "umur": 23, "harga": 36.5, "status": "Tim pertama"}, {"id": 153, "negara": "Inggris 🏴󠁧󠁢󠁥󠁮󠁧󠁿", "nama": "Declan RICE", "klub": "Arsenal ( ARS )", "posisi": "GT", "no": "41", "peringkat": 90, "potMin": 90, "potMax": 92, "umur": 27, "harga": 56.0, "status": "Tim pertama"}, {"id": 154, "negara": "Irlandia Utara 🇬🇧", "nama": "Conor BRADLEY", "klub": "Liverpool ( LIV )", "posisi": "DMR", "no": "12", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 21.5, "status": "Tim pertama"}, {"id": 155, "negara": "Irlandia 🇮🇪", "nama": "Evan FERGUSON", "klub": "Brighton & Hove Albion ( BHA )", "posisi": "FT", "no": "28", "peringkat": 81, "potMin": 81, "potMax": 94, "umur": 21, "harga": 21.0, "status": "Tim pertama"}, {"id": 156, "negara": "Islandia 🇮🇸", "nama": "Hákon Arnar HARALDSSON", "klub": "Lille ( LIL )", "posisi": "AMT", "no": "10", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 18.5, "status": "Tim pertama"}, {"id": 157, "negara": "Islandia 🇮🇸", "nama": "Orri ÓSKARSSON", "klub": "Real Sociedad ( RSO )", "posisi": "FT", "no": "9", "peringkat": 79, "potMin": 79, "potMax": 91, "umur": 21, "harga": 17.5, "status": "Tim pertama"}, {"id": 158, "negara": "Italia 🇮🇹", "nama": "Wilfried GNONTO", "klub": "Fiorentina ( FIO )", "posisi": "AMR", "no": "29", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 22, "harga": 11.0, "status": "Tim pertama"}, {"id": 159, "negara": "Italia 🇮🇹", "nama": "Honest AHANOR", "klub": "Chelsea ( CHE )", "posisi": "BT", "no": "21", "peringkat": 77, "potMin": 77, "potMax": 97, "umur": 18, "harga": 17.5, "status": "Dipinjamkan (Pj)"}, {"id": 160, "negara": "Italia 🇮🇹", "nama": "Michael KAYODE", "klub": "Brentford ( BRE )", "posisi": "DMR", "no": "33", "peringkat": 81, "potMin": 81, "potMax": 96, "umur": 22, "harga": 24.5, "status": "Tim pertama"}, {"id": 161, "negara": "Italia 🇮🇹", "nama": "Marco PALESTRA", "klub": "Chelsea ( CHE )", "posisi": "DMR", "no": "2", "peringkat": 81, "potMin": 81, "potMax": 95, "umur": 21, "harga": 24.0, "status": "Tim pertama"}, {"id": 162, "negara": "Italia 🇮🇹", "nama": "Luca REGGIANI", "klub": "Dortmund ( BVB )", "posisi": "BT", "no": "49", "peringkat": 60, "potMin": 74, "potMax": 94, "umur": 18, "harga": 8.0, "status": "Tim pertama"}, {"id": 163, "negara": "Italia 🇮🇹", "nama": "Pietro COMUZZO", "klub": "Torino ( TOR )", "posisi": "BT", "no": "15", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 21, "harga": 16.5, "status": "Dipinjamkan (Pj)"}, {"id": 164, "negara": "Italia 🇮🇹", "nama": "Matteo RUGGERI", "klub": "Aston Villa ( AVL )", "posisi": "DMK", "no": "13", "peringkat": 84, "potMin": 84, "potMax": 94, "umur": 23, "harga": 29.0, "status": "Tim pertama"}, {"id": 165, "negara": "Italia 🇮🇹", "nama": "Riccardo CALAFIORI", "klub": "Arsenal ( ARS )", "posisi": "BK", "no": "33", "peringkat": 86, "potMin": 86, "potMax": 92, "umur": 24, "harga": 36.5, "status": "Tim pertama"}, {"id": 166, "negara": "Italia 🇮🇹", "nama": "Alessandro BASTONI", "klub": "Inter Milan ( INT )", "posisi": "BT", "no": "95", "peringkat": 90, "potMin": 90, "potMax": 92, "umur": 27, "harga": 55.0, "status": "Tim pertama"}, {"id": 167, "negara": "Italia 🇮🇹", "nama": "Destiny UDOGIE", "klub": "Tottenham ( TOT )", "posisi": "DMK", "no": "13", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 23, "harga": 24.5, "status": "Tim pertama"}, {"id": 168, "negara": "Italia 🇮🇹", "nama": "Lorenzo BERNASCONI", "klub": "Atalanta ( ATA )", "posisi": "DMK", "no": "47", "peringkat": 76, "potMin": 76, "potMax": 91, "umur": 22, "harga": 11.5, "status": "Tim pertama"}, {"id": 169, "negara": "Italia 🇮🇹", "nama": "Giovanni LEONI", "klub": "Liverpool ( LIV )", "posisi": "BT", "no": "15", "peringkat": 72, "potMin": 72, "potMax": 90, "umur": 19, "harga": 7.25, "status": "Tim pertama"}, {"id": 170, "negara": "Italia 🇮🇹", "nama": "Diego COPPOLA", "klub": "Paris FC ( PFC )", "posisi": "BT", "no": "42", "peringkat": 78, "potMin": 78, "potMax": 90, "umur": 22, "harga": 16.0, "status": "Tim pertama"}, {"id": 171, "negara": "Italia 🇮🇹", "nama": "Davide BARTESAGHI", "klub": "AC Milan ( MIL )", "posisi": "DMK", "no": "33", "peringkat": 79, "potMin": 79, "potMax": 90, "umur": 20, "harga": 16.5, "status": "Tim pertama"}, {"id": 172, "negara": "Italia 🇮🇹", "nama": "Federico DIMARCO", "klub": "Inter Milan ( INT )", "posisi": "DMK", "no": "32", "peringkat": 89, "potMin": 89, "potMax": 90, "umur": 28, "harga": 37.5, "status": "Tim pertama"}, {"id": 173, "negara": "Italia 🇮🇹", "nama": "Sandro TONALI", "klub": "Tottenham ( TOT )", "posisi": "DMT", "no": "16", "peringkat": 87, "potMin": 87, "potMax": 90, "umur": 26, "harga": 37.5, "status": "Tim pertama"}, {"id": 174, "negara": "Italia 🇮🇹", "nama": "Pio ESPOSITO", "klub": "Inter Milan ( INT )", "posisi": "FT", "no": "94", "peringkat": 79, "potMin": 79, "potMax": 95, "umur": 21, "harga": 20.0, "status": "Tim pertama"}, {"id": 175, "negara": "Italia 🇮🇹", "nama": "Samuele INÁCIO", "klub": "Dortmund ( BVB )", "posisi": "FT", "no": "40", "peringkat": 57, "potMin": 77, "potMax": 97, "umur": 18, "harga": 3.0, "status": "Tim pertama"}, {"id": 176, "negara": "Italia 🇮🇹", "nama": "Francesco CAMARDA", "klub": "AC Milan ( MIL )", "posisi": "FT", "no": "73", "peringkat": 71, "potMin": 77, "potMax": 97, "umur": 18, "harga": 8.75, "status": "Tim pertama"}, {"id": 177, "negara": "Italia 🇮🇹", "nama": "Alessandro LONGONI", "klub": "Paris Saint Germain ( PSG )", "posisi": "GK", "no": "16", "peringkat": 43, "potMin": 75, "potMax": 95, "umur": 18, "harga": 7.5, "status": "Tim pertama"}, {"id": 178, "negara": "Italia 🇮🇹", "nama": "Issa DOUMBULA", "klub": "Sporting CP ( SCP )", "posisi": "GT", "no": "77", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 22, "harga": 11.0, "status": "Tim pertama"}, {"id": 179, "negara": "Italia 🇮🇹", "nama": "Niccolò PISILLI", "klub": "AS Roma ( ROM )", "posisi": "GT", "no": "61", "peringkat": 79, "potMin": 79, "potMax": 92, "umur": 21, "harga": 15.5, "status": "Tim pertama"}, {"id": 180, "negara": "Italia 🇮🇹", "nama": "Nicolò BARELLA", "klub": "Inter Milan ( INT )", "posisi": "GT", "no": "23", "peringkat": 90, "potMin": 90, "potMax": 92, "umur": 29, "harga": 42.0, "status": "Tim pertama"}, {"id": 181, "negara": "Jepang 🇯🇵", "nama": "Zion SUZUKI", "klub": "Aston Villa ( AVL )", "posisi": "GK", "no": "1", "peringkat": 80, "potMin": 80, "potMax": 93, "umur": 23, "harga": 18.5, "status": "Tim pertama"}, {"id": 182, "negara": "Jepang 🇯🇵", "nama": "Kodai SANO", "klub": "PSV Eindhoven ( PSV )", "posisi": "GT", "no": "24", "peringkat": 76, "potMin": 76, "potMax": 91, "umur": 22, "harga": 11.0, "status": "Tim pertama"}, {"id": 183, "negara": "Jerman 🇩🇪", "nama": "Said EL MALA", "klub": "Köln ( KOE )", "posisi": "AMK", "no": "10", "peringkat": 79, "potMin": 79, "potMax": 92, "umur": 19, "harga": 19.0, "status": "Tim pertama"}, {"id": 184, "negara": "Jerman 🇩🇪", "nama": "Wisdom MIKE", "klub": "Club Brugge ( FCB )", "posisi": "AMK", "no": "27", "peringkat": 57, "potMin": 77, "potMax": 97, "umur": 17, "harga": 5.0, "status": "Tim pertama"}, {"id": 185, "negara": "Jerman 🇩🇪", "nama": "Anton KADE", "klub": "FC Augsburg ( FCA )", "posisi": "AMR", "no": "30", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 22, "harga": 10.5, "status": "Tim pertama"}, {"id": 186, "negara": "Jerman 🇩🇪", "nama": "Jamal MUSIALA", "klub": "Bayern München ( BAY )", "posisi": "AMT", "no": "10", "peringkat": 90, "potMin": 90, "potMax": 99, "umur": 23, "harga": 69.0, "status": "Tim pertama"}, {"id": 187, "negara": "Jerman 🇩🇪", "nama": "Florian WIRTZ", "klub": "Liverpool ( LIV )", "posisi": "AMT", "no": "7", "peringkat": 90, "potMin": 90, "potMax": 99, "umur": 23, "harga": 69.0, "status": "Tim pertama"}, {"id": 188, "negara": "Jerman 🇩🇪", "nama": "Lennart KARL", "klub": "Bayern München ( BAY )", "posisi": "AMT", "no": "42", "peringkat": 81, "potMin": 81, "potMax": 98, "umur": 18, "harga": 34.0, "status": "Tim pertama"}, {"id": 189, "negara": "Jerman 🇩🇪", "nama": "Brajan GRUDA", "klub": "Brighton & Hove Albion ( BHA )", "posisi": "AMT", "no": "10", "peringkat": 79, "potMin": 79, "potMax": 95, "umur": 22, "harga": 18.0, "status": "Dipinjamkan (Pj)"}, {"id": 190, "negara": "Jerman 🇩🇪", "nama": "Arijon IBRAHIMOVIC", "klub": "Bayern München ( BAY )", "posisi": "AMT", "no": "21", "peringkat": 73, "potMin": 73, "potMax": 90, "umur": 20, "harga": 7.25, "status": "Dipinjamkan (Pj)"}, {"id": 191, "negara": "Jerman 🇩🇪", "nama": "Aleksandar PAVLOVIC", "klub": "Bayern München ( BAY )", "posisi": "DMT", "no": "45", "peringkat": 86, "potMin": 86, "potMax": 99, "umur": 22, "harga": 47.5, "status": "Tim pertama"}, {"id": 192, "negara": "Jerman 🇩🇪", "nama": "Finn JELTSCH", "klub": "VfB Stuttgart ( VFB )", "posisi": "BT", "no": "29", "peringkat": 79, "potMin": 79, "potMax": 95, "umur": 19, "harga": 21.5, "status": "Tim pertama"}, {"id": 193, "negara": "Jerman 🇩🇪", "nama": "Deniz OFLI", "klub": "Bayern München ( BAY )", "posisi": "DMK", "no": "-", "peringkat": 57, "potMin": 74, "potMax": 94, "umur": 19, "harga": 2.75, "status": "Dipinjamkan (Pj)"}, {"id": 194, "negara": "Jerman 🇩🇪", "nama": "Nnamdi COLLINS", "klub": "Frankfurt ( SGE )", "posisi": "BT", "no": "34", "peringkat": 77, "potMin": 77, "potMax": 93, "umur": 22, "harga": 14.0, "status": "Tim pertama"}, {"id": 195, "negara": "Jerman 🇩🇪", "nama": "Lukas ULLRICH", "klub": "M'gladbach ( BMG )", "posisi": "DMK", "no": "26", "peringkat": 78, "potMin": 78, "potMax": 93, "umur": 22, "harga": 14.0, "status": "Tim pertama"}, {"id": 196, "negara": "Jerman 🇩🇪", "nama": "Aljoscha KEMLEIN", "klub": "Union Berlin ( FCU )", "posisi": "DMT", "no": "6", "peringkat": 75, "potMin": 75, "potMax": 93, "umur": 21, "harga": 11.5, "status": "Tim pertama"}, {"id": 197, "negara": "Jerman 🇩🇪", "nama": "Kennet EICHHORN", "klub": "Leverkusen ( B04 )", "posisi": "DMT", "no": "18", "peringkat": 68, "potMin": 72, "potMax": 92, "umur": 16, "harga": 14.0, "status": "Tim pertama"}, {"id": 198, "negara": "Jerman 🇩🇪", "nama": "Nathaniel BROWN", "klub": "Bayern München ( BAY )", "posisi": "DMK", "no": "11", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 18.0, "status": "Tim pertama"}, {"id": 199, "negara": "Jerman 🇩🇪", "nama": "Nick WOLTEMADE", "klub": "Juventus ( JUV )", "posisi": "FT", "no": "27", "peringkat": 84, "potMin": 84, "potMax": 90, "umur": 24, "harga": 28.0, "status": "Dipinjamkan (Pj)"}, {"id": 200, "negara": "Jerman 🇩🇪", "nama": "Maximilian BEIER", "klub": "Dortmund ( BVB )", "posisi": "FT", "no": "14", "peringkat": 84, "potMin": 84, "potMax": 94, "umur": 23, "harga": 29.0, "status": "Tim pertama"}, {"id": 201, "negara": "Jerman 🇩🇪", "nama": "Nicolò TRESOLDI", "klub": "Club Brugge ( FCB )", "posisi": "FT", "no": "7", "peringkat": 79, "potMin": 79, "potMax": 96, "umur": 21, "harga": 17.5, "status": "Tim pertama"}, {"id": 202, "negara": "Jerman 🇩🇪", "nama": "Jonas URBIG", "klub": "Bayern München ( BAY )", "posisi": "GK", "no": "40", "peringkat": 77, "potMin": 77, "potMax": 91, "umur": 22, "harga": 11.5, "status": "Tim pertama"}, {"id": 203, "negara": "Jerman 🇩🇪", "nama": "Noah ATUBOLU", "klub": "Frankfurt ( SGE )", "posisi": "GK", "no": "1", "peringkat": 81, "potMin": 81, "potMax": 91, "umur": 24, "harga": 22.0, "status": "Dipinjamkan (Pj)"}, {"id": 204, "negara": "Jerman 🇩🇪", "nama": "Tom BISCHOF", "klub": "Bayern München ( BAY )", "posisi": "GT", "no": "8", "peringkat": 82, "potMin": 82, "potMax": 97, "umur": 21, "harga": 29.5, "status": "Tim pertama"}, {"id": 205, "negara": "Kamerun 🇨🇲", "nama": "Carlos BALEBA", "klub": "Manchester United ( MUN )", "posisi": "DMT", "no": "20", "peringkat": 81, "potMin": 81, "potMax": 96, "umur": 22, "harga": 25.5, "status": "Tim pertama"}, {"id": 206, "negara": "Kamerun 🇨🇲", "nama": "Karl ETTA EYONG", "klub": "Levante ( LEV )", "posisi": "FT", "no": "21", "peringkat": 76, "potMin": 76, "potMax": 91, "umur": 22, "harga": 10.5, "status": "Tim pertama"}, {"id": 207, "negara": "Kamerun 🇨🇲", "nama": "Christian KOFANE", "klub": "Leverkusen ( B04 )", "posisi": "FT", "no": "35", "peringkat": 79, "potMin": 82, "potMax": 99, "umur": 19, "harga": 20.5, "status": "Tim pertama"}, {"id": 208, "negara": "Kanada 🇨🇦", "nama": "Alphonso DAVIES", "klub": "Bayern München ( BAY )", "posisi": "DMK", "no": "19", "peringkat": 87, "potMin": 87, "potMax": 90, "umur": 25, "harga": 43.0, "status": "Tim pertama"}, {"id": 209, "negara": "Kazakhstan 🇰🇿", "nama": "Dastan SATPAEV", "klub": "Burnley ( BRN )", "posisi": "FT", "no": "12", "peringkat": 68, "potMin": 72, "potMax": 92, "umur": 17, "harga": 6.75, "status": "Tim cadangan (Pj)"}, {"id": 210, "negara": "Kolombia 🇨🇴", "nama": "Luis DÍAZ", "klub": "Bayern München ( BAY )", "posisi": "AMK", "no": "14", "peringkat": 89, "potMin": 89, "potMax": 90, "umur": 29, "harga": 35.5, "status": "Tim pertama"}, {"id": 211, "negara": "Kolombia 🇨🇴", "nama": "Yáser ASPRILLA", "klub": "Girona ( GIR )", "posisi": "AMR", "no": "22", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 22, "harga": 10.5, "status": "Tim pertama"}, {"id": 212, "negara": "Kolombia 🇨🇴", "nama": "Jhon DURÁN", "klub": "Benfica ( SLB )", "posisi": "FT", "no": "22", "peringkat": 81, "potMin": 81, "potMax": 93, "umur": 22, "harga": 19.0, "status": "Dipinjamkan (Pj)"}, {"id": 213, "negara": "Kosovo 🇽🇰", "nama": "Leon AVDULLAHU", "klub": "TSG Hoffenheim ( TSG )", "posisi": "DMT", "no": "7", "peringkat": 78, "potMin": 78, "potMax": 93, "umur": 22, "harga": 16.5, "status": "Tim pertama"}, {"id": 214, "negara": "Kosovo 🇽🇰", "nama": "Fisnik ASLLANI", "klub": "TSG Hoffenheim ( TSG )", "posisi": "FT", "no": "11", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 23, "harga": 23.5, "status": "Tim pertama"}, {"id": 215, "negara": "Kroasia 🇭🇷", "nama": "Luka VUŠKOVIĆ", "klub": "Brighton & Hove Albion ( BHA )", "posisi": "BT", "no": "44", "peringkat": 80, "potMin": 80, "potMax": 97, "umur": 19, "harga": 23.0, "status": "Tim pertama"}, {"id": 216, "negara": "Kroasia 🇭🇷", "nama": "Franjo IVANOVIĆ", "klub": "RC Lens ( RCL )", "posisi": "FT", "no": "29", "peringkat": 76, "potMin": 76, "potMax": 91, "umur": 22, "harga": 11.0, "status": "Dipinjamkan (Pj)"}, {"id": 217, "negara": "Kroasia 🇭🇷", "nama": "Petar SUČIĆ", "klub": "Inter Milan ( INT )", "posisi": "GT", "no": "8", "peringkat": 82, "potMin": 82, "potMax": 94, "umur": 22, "harga": 26.5, "status": "Tim pertama"}, {"id": 218, "negara": "Lituania 🇱🇹", "nama": "Gvidas GINEITIS", "klub": "Torino ( TOR )", "posisi": "GT", "no": "66", "peringkat": 78, "potMin": 78, "potMax": 90, "umur": 22, "harga": 12.0, "status": "Tim pertama"}, {"id": 219, "negara": "Mali 🇲🇱", "nama": "Dorgeles NENE", "klub": "Fenerbahçe ( FB )", "posisi": "AMR", "no": "45", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 18.0, "status": "Tim pertama"}, {"id": 220, "negara": "Maroko 🇲🇦", "nama": "Eliesse BEN SEGHIR", "klub": "Leverkusen ( B04 )", "posisi": "AMK", "no": "26", "peringkat": 81, "potMin": 81, "potMax": 94, "umur": 21, "harga": 20.0, "status": "Tim pertama"}, {"id": 221, "negara": "Maroko 🇲🇦", "nama": "Bilal EL KHANNOUSS", "klub": "VfB Stuttgart ( VFB )", "posisi": "AMT", "no": "11", "peringkat": 81, "potMin": 81, "potMax": 97, "umur": 22, "harga": 23.0, "status": "Tim pertama"}, {"id": 222, "negara": "Maroko 🇲🇦", "nama": "Ibrahim RABBAJ", "klub": "Chelsea ( CHE )", "posisi": "AMT", "no": "47", "peringkat": 44, "potMin": 75, "potMax": 95, "umur": 17, "harga": 7.75, "status": "Tim pertama"}, {"id": 223, "negara": "Maroko 🇲🇦", "nama": "Achraf HAKIMI", "klub": "Paris Saint Germain ( PSG )", "posisi": "DMR", "no": "2", "peringkat": 92, "potMin": 92, "potMax": 94, "umur": 27, "harga": 62.0, "status": "Tim pertama"}, {"id": 224, "negara": "Maroko 🇲🇦", "nama": "Omar EL HILALI", "klub": "Espanyol ( ESP )", "posisi": "BR", "no": "23", "peringkat": 78, "potMin": 78, "potMax": 91, "umur": 22, "harga": 16.0, "status": "Tim pertama"}, {"id": 225, "negara": "Nigeria 🇳🇬", "nama": "Víctor OSIMHEN", "klub": "Galatasaray ( GS )", "posisi": "FT", "no": "45", "peringkat": 89, "potMin": 89, "potMax": 90, "umur": 27, "harga": 43.0, "status": "Tim pertama"}, {"id": 226, "negara": "Norwegia 🇳🇴", "nama": "Andreas SCHJELDERUP", "klub": "Benfica ( SLB )", "posisi": "AMK", "no": "21", "peringkat": 79, "potMin": 79, "potMax": 93, "umur": 22, "harga": 18.0, "status": "Tim pertama"}, {"id": 227, "negara": "Norwegia 🇳🇴", "nama": "Antonio NUSA", "klub": "RB Leipzig ( RBL )", "posisi": "AMK", "no": "7", "peringkat": 82, "potMin": 82, "potMax": 97, "umur": 21, "harga": 29.5, "status": "Tim pertama"}, {"id": 228, "negara": "Norwegia 🇳🇴", "nama": "Martin ODEGAARD", "klub": "Arsenal ( ARS )", "posisi": "AMT", "no": "8", "peringkat": 89, "potMin": 89, "potMax": 90, "umur": 27, "harga": 43.0, "status": "Tim pertama"}, {"id": 229, "negara": "Norwegia 🇳🇴", "nama": "Erling HAALAND", "klub": "Manchester City ( MCI )", "posisi": "FT", "no": "9", "peringkat": 94, "potMin": 94, "potMax": 97, "umur": 25, "harga": 91.5, "status": "Tim pertama"}, {"id": 230, "negara": "Pantai Gading 🇨🇮", "nama": "Bazoumana TOURÉ", "klub": "Newcastle United ( NEW )", "posisi": "AMK", "no": "17", "peringkat": 79, "potMin": 79, "potMax": 90, "umur": 20, "harga": 16.5, "status": "Tim pertama"}, {"id": 231, "negara": "Pantai Gading 🇨🇮", "nama": "Yan DIOMANDE", "klub": "Real Madrid ( RMA )", "posisi": "AMR", "no": "25", "peringkat": 84, "potMin": 84, "potMax": 99, "umur": 19, "harga": 41.5, "status": "Tim pertama"}, {"id": 232, "negara": "Pantai Gading 🇨🇮", "nama": "Amad DIALLO", "klub": "Manchester United ( MUN )", "posisi": "AMR", "no": "16", "peringkat": 84, "potMin": 84, "potMax": 94, "umur": 23, "harga": 29.0, "status": "Tim pertama"}, {"id": 233, "negara": "Pantai Gading 🇨🇮", "nama": "Ousmane DIOMANDÉ", "klub": "Nottingham Forest ( NFO )", "posisi": "BT", "no": "2", "peringkat": 82, "potMin": 82, "potMax": 93, "umur": 22, "harga": 26.5, "status": "Tim pertama"}, {"id": 234, "negara": "Pantai Gading 🇨🇮", "nama": "Kader MEÏTÉ", "klub": "Al Hilal ( HIL )", "posisi": "FT", "no": "75", "peringkat": 68, "potMin": 76, "potMax": 96, "umur": 18, "harga": 6.5, "status": "Tim pertama"}, {"id": 235, "negara": "Pantai Gading 🇨🇮", "nama": "Christ INAO OULAÏ", "klub": "Fiorentina ( FIO )", "posisi": "GT", "no": "42", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 20, "harga": 15.5, "status": "Tim pertama"}, {"id": 236, "negara": "Paraguay 🇵🇾", "nama": "Julio ENCISO", "klub": "Ipswich Town ( IPS )", "posisi": "AMT", "no": "10", "peringkat": 79, "potMin": 79, "potMax": 94, "umur": 22, "harga": 17.5, "status": "Tim pertama"}, {"id": 237, "negara": "Paraguay 🇵🇾", "nama": "Diego GÓMEZ", "klub": "Brighton & Hove Albion ( BHA )", "posisi": "GT", "no": "25", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 19.5, "status": "Tim pertama"}, {"id": 238, "negara": "Portugal 🇵🇹", "nama": "Rafael LEÃO", "klub": "Galatasaray ( GS )", "posisi": "AMK", "no": "27", "peringkat": 89, "potMin": 89, "potMax": 90, "umur": 27, "harga": 43.0, "status": "Tim pertama"}, {"id": 239, "negara": "Portugal 🇵🇹", "nama": "Afonso MOREIRA", "klub": "Leverkusen ( B04 )", "posisi": "AMK", "no": "9", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 21, "harga": 12.0, "status": "Tim pertama"}, {"id": 240, "negara": "Portugal 🇵🇹", "nama": "Diego MOREIRA", "klub": "AC Milan ( MIL )", "posisi": "AMR", "no": "22", "peringkat": 81, "potMin": 81, "potMax": 97, "umur": 21, "harga": 22.5, "status": "Tim pertama"}, {"id": 241, "negara": "Portugal 🇵🇹", "nama": "Geovany QUENDA", "klub": "Chelsea ( CHE )", "posisi": "AMR", "no": "23", "peringkat": 79, "potMin": 79, "potMax": 95, "umur": 19, "harga": 19.5, "status": "Tim pertama"}, {"id": 242, "negara": "Portugal 🇵🇹", "nama": "Francisco CONCEIÇÃO", "klub": "Juventus ( JUV )", "posisi": "AMR", "no": "7", "peringkat": 84, "potMin": 84, "potMax": 94, "umur": 23, "harga": 30.5, "status": "Tim pertama"}, {"id": 243, "negara": "Portugal 🇵🇹", "nama": "Roger FERNANDES", "klub": "Al Ittihad ( ITH )", "posisi": "AMR", "no": "78", "peringkat": 76, "potMin": 76, "potMax": 91, "umur": 20, "harga": 12.0, "status": "Tim pertama"}, {"id": 244, "negara": "Portugal 🇵🇹", "nama": "Pedro NETO", "klub": "Chelsea ( CHE )", "posisi": "AMR", "no": "7", "peringkat": 87, "potMin": 87, "potMax": 90, "umur": 26, "harga": 38.5, "status": "Tim pertama"}, {"id": 245, "negara": "Portugal 🇵🇹", "nama": "Gustavo SÁ", "klub": "Nottingham Forest ( NFO )", "posisi": "AMT", "no": "8", "peringkat": 79, "potMin": 79, "potMax": 99, "umur": 21, "harga": 18.0, "status": "Dipinjamkan (Pj)"}, {"id": 246, "negara": "Portugal 🇵🇹", "nama": "Mateus MANÉ", "klub": "Wolverhampton ( WOL )", "posisi": "AMT", "no": "36", "peringkat": 73, "potMin": 75, "potMax": 95, "umur": 18, "harga": 15.0, "status": "Tim pertama"}, {"id": 247, "negara": "Portugal 🇵🇹", "nama": "Rodrigo MORA", "klub": "AS Roma ( ROM )", "posisi": "AMT", "no": "86", "peringkat": 79, "potMin": 79, "potMax": 94, "umur": 19, "harga": 21.0, "status": "Tim pertama"}, {"id": 248, "negara": "Portugal 🇵🇹", "nama": "Bruno FERNANDES", "klub": "Manchester United ( MUN )", "posisi": "AMT", "no": "8", "peringkat": 90, "potMin": 90, "potMax": 92, "umur": 31, "harga": 32.5, "status": "Tim pertama"}, {"id": 249, "negara": "Portugal 🇵🇹", "nama": "Nuno MENDES", "klub": "Paris Saint Germain ( PSG )", "posisi": "DMK", "no": "25", "peringkat": 90, "potMin": 90, "potMax": 97, "umur": 24, "harga": 68.0, "status": "Tim pertama"}, {"id": 250, "negara": "Portugal 🇵🇹", "nama": "Renato VEIGA", "klub": "Villarreal ( VIL )", "posisi": "BT", "no": "12", "peringkat": 84, "potMin": 84, "potMax": 96, "umur": 22, "harga": 29.5, "status": "Tim pertama"}, {"id": 251, "negara": "Portugal 🇵🇹", "nama": "António SILVA", "klub": "Bournemouth ( BOU )", "posisi": "BT", "no": "14", "peringkat": 81, "potMin": 81, "potMax": 95, "umur": 22, "harga": 25.5, "status": "Tim pertama"}, {"id": 252, "negara": "Portugal 🇵🇹", "nama": "Ferreira VITINHA", "klub": "Paris Saint Germain ( PSG )", "posisi": "DMT", "no": "17", "peringkat": 92, "potMin": 92, "potMax": 95, "umur": 26, "harga": 67.5, "status": "Tim pertama"}, {"id": 253, "negara": "Portugal 🇵🇹", "nama": "Daniel BANJAQUI", "klub": "Benfica ( SLB )", "posisi": "DMR", "no": "58", "peringkat": 65, "potMin": 73, "potMax": 93, "umur": 18, "harga": 4.0, "status": "Tim pertama"}, {"id": 254, "negara": "Portugal 🇵🇹", "nama": "David SANTOS DAIBER", "klub": "Bayern München ( BAY )", "posisi": "DMT", "no": "47", "peringkat": 56, "potMin": 73, "potMax": 93, "umur": 19, "harga": 2.75, "status": "Tim pertama"}, {"id": 255, "negara": "Portugal 🇵🇹", "nama": "Dário ESSUGO", "klub": "Strasbourg ( STR )", "posisi": "DMT", "no": "14", "peringkat": 75, "potMin": 75, "potMax": 92, "umur": 21, "harga": 11.5, "status": "Dipinjamkan (Pj)"}, {"id": 256, "negara": "Portugal 🇵🇹", "nama": "Alberto COSTA", "klub": "FC Porto ( FCP )", "posisi": "DMR", "no": "20", "peringkat": 79, "potMin": 79, "potMax": 91, "umur": 22, "harga": 18.0, "status": "Tim pertama"}, {"id": 257, "negara": "Portugal 🇵🇹", "nama": "Gonçalo INÁCIO", "klub": "Sporting CP ( SCP )", "posisi": "BT", "no": "25", "peringkat": 84, "potMin": 84, "potMax": 90, "umur": 24, "harga": 27.5, "status": "Tim pertama"}, {"id": 258, "negara": "Portugal 🇵🇹", "nama": "João SIMÕES", "klub": "Sporting CP ( SCP )", "posisi": "GT", "no": "52", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 19, "harga": 13.0, "status": "Tim pertama"}, {"id": 259, "negara": "Portugal 🇵🇹", "nama": "Mateus FERNANDES", "klub": "Tottenham ( TOT )", "posisi": "GT", "no": "18", "peringkat": 82, "potMin": 82, "potMax": 98, "umur": 22, "harga": 29.0, "status": "Tim pertama"}, {"id": 260, "negara": "Portugal 🇵🇹", "nama": "João NEVES", "klub": "Paris Saint Germain ( PSG )", "posisi": "GT", "no": "87", "peringkat": 89, "potMin": 89, "potMax": 99, "umur": 21, "harga": 68.5, "status": "Tim pertama"}, {"id": 261, "negara": "Prancis 🇫🇷", "nama": "Bradley BARCOLA", "klub": "Liverpool ( LIV )", "posisi": "AMK", "no": "29", "peringkat": 87, "potMin": 87, "potMax": 97, "umur": 23, "harga": 46.5, "status": "Tim pertama"}, {"id": 262, "negara": "Prancis 🇫🇷", "nama": "Mathys TEL", "klub": "Tottenham ( TOT )", "posisi": "AMK", "no": "11", "peringkat": 79, "potMin": 79, "potMax": 95, "umur": 21, "harga": 17.5, "status": "Tim pertama"}, {"id": 263, "negara": "Prancis 🇫🇷", "nama": "Jean-Mattéo BAHOYA", "klub": "Leeds United ( LEE )", "posisi": "AMK", "no": "23", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 21, "harga": 15.0, "status": "Dipinjamkan (Pj)"}, {"id": 264, "negara": "Prancis 🇫🇷", "nama": "Wilson ODOBERT", "klub": "Tottenham ( TOT )", "posisi": "AMK", "no": "28", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 21, "harga": 11.5, "status": "Tim pertama"}, {"id": 265, "negara": "Prancis 🇫🇷", "nama": "Désiré DOUÉ", "klub": "Paris Saint Germain ( PSG )", "posisi": "AMR", "no": "14", "peringkat": 89, "potMin": 89, "potMax": 99, "umur": 21, "harga": 75.5, "status": "Tim pertama"}, {"id": 266, "negara": "Prancis 🇫🇷", "nama": "Michael OLISE", "klub": "Bayern München ( BAY )", "posisi": "AMR", "no": "17", "peringkat": 90, "potMin": 90, "potMax": 97, "umur": 24, "harga": 63.0, "status": "Tim pertama"}, {"id": 267, "negara": "Prancis 🇫🇷", "nama": "Maghnes AKLIOUCHE", "klub": "Paris Saint Germain ( PSG )", "posisi": "AMR", "no": "11", "peringkat": 84, "potMin": 84, "potMax": 90, "umur": 24, "harga": 27.5, "status": "Tim pertama"}, {"id": 268, "negara": "Prancis 🇫🇷", "nama": "Rayan CHERKI", "klub": "Manchester City ( MCI )", "posisi": "AMT", "no": "10", "peringkat": 87, "potMin": 87, "potMax": 99, "umur": 22, "harga": 52.5, "status": "Tim pertama"}, {"id": 269, "negara": "Prancis 🇫🇷", "nama": "Enzo MILLOT", "klub": "Al Ahli ( AHL )", "posisi": "AMT", "no": "20", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 23, "harga": 22.0, "status": "Dipinjamkan (Pj)"}, {"id": 270, "negara": "Prancis 🇫🇷", "nama": "Christian MAWISSA", "klub": "AS Monaco ( ASM )", "posisi": "BT", "no": "13", "peringkat": 77, "potMin": 77, "potMax": 97, "umur": 21, "harga": 14.0, "status": "Tim pertama"}, {"id": 271, "negara": "Prancis 🇫🇷", "nama": "William SALIBA", "klub": "Arsenal ( ARS )", "posisi": "BT", "no": "2", "peringkat": 90, "potMin": 90, "potMax": 94, "umur": 25, "harga": 65.5, "status": "Tim pertama"}, {"id": 272, "negara": "Prancis 🇫🇷", "nama": "Malo GUSTO", "klub": "Chelsea ( CHE )", "posisi": "DMR", "no": "27", "peringkat": 84, "potMin": 84, "potMax": 94, "umur": 23, "harga": 29.0, "status": "Tim pertama"}, {"id": 273, "negara": "Prancis 🇫🇷", "nama": "Jérémy JACQUET", "klub": "Liverpool ( LIV )", "posisi": "BT", "no": "5", "peringkat": 78, "potMin": 78, "potMax": 93, "umur": 20, "harga": 20.5, "status": "Tim pertama"}, {"id": 274, "negara": "Prancis 🇫🇷", "nama": "Castello LUKEBA", "klub": "RB Leipzig ( RBL )", "posisi": "BT", "no": "23", "peringkat": 83, "potMin": 83, "potMax": 93, "umur": 23, "harga": 29.0, "status": "Tim pertama"}, {"id": 275, "negara": "Prancis 🇫🇷", "nama": "Rudy MATONDO", "klub": "Paris FC ( PFC )", "posisi": "DMT", "no": "23", "peringkat": 72, "potMin": 72, "potMax": 92, "umur": 18, "harga": 9.5, "status": "Tim pertama"}, {"id": 276, "negara": "Prancis 🇫🇷", "nama": "El Chadaille BITSHIABU", "klub": "Galatasaray ( GS )", "posisi": "BT", "no": "3", "peringkat": 73, "potMin": 73, "potMax": 91, "umur": 21, "harga": 8.5, "status": "Dipinjamkan (Pj)"}, {"id": 277, "negara": "Prancis 🇫🇷", "nama": "Leny YORO", "klub": "Manchester United ( MUN )", "posisi": "BT", "no": "15", "peringkat": 81, "potMin": 81, "potMax": 91, "umur": 20, "harga": 27.0, "status": "Tim pertama"}, {"id": 278, "negara": "Prancis 🇫🇷", "nama": "Aurélien TCHOUAMENI", "klub": "Real Madrid ( RMA )", "posisi": "DMT", "no": "14", "peringkat": 88, "potMin": 88, "potMax": 91, "umur": 26, "harga": 46.5, "status": "Tim pertama"}, {"id": 279, "negara": "Prancis 🇫🇷", "nama": "Jaydee CANVOT", "klub": "Crystal Palace ( CRY )", "posisi": "BT", "no": "6", "peringkat": 77, "potMin": 77, "potMax": 90, "umur": 19, "harga": 17.0, "status": "Tim pertama"}, {"id": 280, "negara": "Prancis 🇫🇷", "nama": "Adrien TRUFFERT", "klub": "Bournemouth ( BOU )", "posisi": "DMK", "no": "3", "peringkat": 84, "potMin": 84, "potMax": 90, "umur": 24, "harga": 28.0, "status": "Tim pertama"}, {"id": 281, "negara": "Prancis 🇫🇷", "nama": "Maxence LACROIX", "klub": "Chelsea ( CHE )", "posisi": "BT", "no": "5", "peringkat": 83, "potMin": 83, "potMax": 86, "umur": 26, "harga": 25.0, "status": "Tim pertama"}, {"id": 282, "negara": "Prancis 🇫🇷", "nama": "Wesley FOFANA", "klub": "Chelsea ( CHE )", "posisi": "BT", "no": "3", "peringkat": 80, "potMin": 80, "potMax": 83, "umur": 25, "harga": 15.5, "status": "Tim pertama"}, {"id": 283, "negara": "Prancis 🇫🇷", "nama": "Hugo EKITIKÉ", "klub": "Liverpool ( LIV )", "posisi": "FT", "no": "22", "peringkat": 86, "potMin": 86, "potMax": 92, "umur": 24, "harga": 36.0, "status": "Tim pertama"}, {"id": 284, "negara": "Prancis 🇫🇷", "nama": "Junior KROUPI", "klub": "Bournemouth ( BOU )", "posisi": "FT", "no": "22", "peringkat": 82, "potMin": 82, "potMax": 93, "umur": 20, "harga": 32.0, "status": "Tim pertama"}, {"id": 285, "negara": "Prancis 🇫🇷", "nama": "Ousmane DEMBÉLÉ", "klub": "Paris Saint Germain ( PSG )", "posisi": "FT", "no": "10", "peringkat": 92, "potMin": 92, "potMax": 94, "umur": 29, "harga": 51.5, "status": "Tim pertama"}, {"id": 286, "negara": "Prancis 🇫🇷", "nama": "Kylian MBAPPÉ", "klub": "Real Madrid ( RMA )", "posisi": "FT", "no": "10", "peringkat": 94, "potMin": 94, "potMax": 95, "umur": 27, "harga": 78.5, "status": "Tim pertama"}, {"id": 287, "negara": "Prancis 🇫🇷", "nama": "Ange-Yoan BONNY", "klub": "Inter Milan ( INT )", "posisi": "FT", "no": "14", "peringkat": 79, "potMin": 79, "potMax": 95, "umur": 22, "harga": 18.0, "status": "Tim pertama"}, {"id": 288, "negara": "Prancis 🇫🇷", "nama": "Robin RISSER", "klub": "RC Lens ( RCL )", "posisi": "GK", "no": "40", "peringkat": 80, "potMin": 80, "potMax": 93, "umur": 21, "harga": 20.5, "status": "Tim pertama"}, {"id": 289, "negara": "Prancis 🇫🇷", "nama": "Lucas CHEVALIER", "klub": "Paris Saint Germain ( PSG )", "posisi": "GK", "no": "30", "peringkat": 83, "potMin": 83, "potMax": 93, "umur": 24, "harga": 27.5, "status": "Tim pertama"}, {"id": 290, "negara": "Prancis 🇫🇷", "nama": "Mamadou COULIBALY", "klub": "AS Monaco ( ASM )", "posisi": "GT", "no": "28", "peringkat": 76, "potMin": 76, "potMax": 90, "umur": 22, "harga": 9.5, "status": "Tim pertama"}, {"id": 291, "negara": "Prancis 🇫🇷", "nama": "Djaoui CISSÉ", "klub": "Rennes ( REN )", "posisi": "GT", "no": "6", "peringkat": 76, "potMin": 76, "potMax": 92, "umur": 22, "harga": 11.5, "status": "Tim pertama"}, {"id": 292, "negara": "Prancis 🇫🇷", "nama": "Lesley UGOCHUKWU", "klub": "Galatasaray ( GS )", "posisi": "GT", "no": "18", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 22, "harga": 13.5, "status": "Dipinjamkan (Pj)"}, {"id": 293, "negara": "Prancis 🇫🇷", "nama": "Senny MAYULU", "klub": "Paris Saint Germain ( PSG )", "posisi": "GT", "no": "24", "peringkat": 79, "potMin": 79, "potMax": 93, "umur": 20, "harga": 20.0, "status": "Tim pertama"}, {"id": 294, "negara": "Prancis 🇫🇷", "nama": "Ayyoub BOUADDI", "klub": "Manchester City ( MCI )", "posisi": "GT", "no": "32", "peringkat": 81, "potMin": 81, "potMax": 93, "umur": 18, "harga": 28.0, "status": "Tim pertama"}, {"id": 295, "negara": "Prancis 🇫🇷", "nama": "Eduardo CAMAVINGA", "klub": "Real Madrid ( RMA )", "posisi": "GT", "no": "6", "peringkat": 87, "potMin": 87, "potMax": 97, "umur": 23, "harga": 48.5, "status": "Tim pertama"}, {"id": 296, "negara": "Prancis 🇫🇷", "nama": "Warren ZAÏRE-EMERY", "klub": "Paris Saint Germain ( PSG )", "posisi": "GT", "no": "33", "peringkat": 87, "potMin": 87, "potMax": 97, "umur": 20, "harga": 55.0, "status": "Tim pertama"}, {"id": 297, "negara": "R.D. Kongo 🇨🇩", "nama": "Jorthy MOKIO", "klub": "Ajax ( AJX )", "posisi": "DMT", "no": "24", "peringkat": 70, "potMin": 76, "potMax": 96, "umur": 18, "harga": 11.5, "status": "Tim pertama"}, {"id": 298, "negara": "R.D. Kongo 🇨🇩", "nama": "Ngal'ayel MUKAU", "klub": "Lille ( LIL )", "posisi": "DMT", "no": "17", "peringkat": 75, "potMin": 75, "potMax": 93, "umur": 21, "harga": 11.5, "status": "Tim pertama"}, {"id": 299, "negara": "R.D. Kongo 🇨🇩", "nama": "Noah SADIKI", "klub": "Sunderland ( SUN )", "posisi": "GT", "no": "27", "peringkat": 81, "potMin": 81, "potMax": 99, "umur": 21, "harga": 21.5, "status": "Tim pertama"}, {"id": 300, "negara": "Rusia 🇷🇺", "nama": "Aleksey BATRAKOV", "klub": "Galatasaray ( GS )", "posisi": "AMT", "no": "83", "peringkat": 81, "potMin": 81, "potMax": 97, "umur": 21, "harga": 24.5, "status": "Tim pertama"}, {"id": 301, "negara": "Rusia 🇷🇺", "nama": "Timofey MARINKIN", "klub": "Dynamo Moscow ( DYN )", "posisi": "GT", "no": "60", "peringkat": 61, "potMin": 72, "potMax": 92, "umur": 18, "harga": 2.25, "status": "Tim cadangan"}, {"id": 302, "negara": "Rusia 🇷🇺", "nama": "Matvey KISLYAK", "klub": "CSKA Moscow ( CSK )", "posisi": "GT", "no": "31", "peringkat": 79, "potMin": 79, "potMax": 97, "umur": 20, "harga": 18.0, "status": "Tim pertama"}, {"id": 303, "negara": "Senegal 🇸🇳", "nama": "Assane DIAO", "klub": "Como ( COM )", "posisi": "AMK", "no": "11", "peringkat": 79, "potMin": 79, "potMax": 95, "umur": 20, "harga": 20.0, "status": "Tim pertama"}, {"id": 304, "negara": "Senegal 🇸🇳", "nama": "Ibrahim MBAYE", "klub": "Aston Villa ( AVL )", "posisi": "AMR", "no": "19", "peringkat": 78, "potMin": 78, "potMax": 90, "umur": 18, "harga": 18.5, "status": "Tim pertama"}, {"id": 305, "negara": "Senegal 🇸🇳", "nama": "Mamadou SARR", "klub": "Chelsea ( CHE )", "posisi": "BT", "no": "19", "peringkat": 79, "potMin": 79, "potMax": 95, "umur": 20, "harga": 20.0, "status": "Dipinjamkan (Pj)"}, {"id": 306, "negara": "Senegal 🇸🇳", "nama": "El Hadji Malick DIOUF", "klub": "Brentford ( BRE )", "posisi": "DMK", "no": "25", "peringkat": 79, "potMin": 79, "potMax": 91, "umur": 21, "harga": 17.0, "status": "Tim pertama"}, {"id": 307, "negara": "Senegal 🇸🇳", "nama": "Habib DIARRA", "klub": "Sunderland ( SUN )", "posisi": "GT", "no": "19", "peringkat": 79, "potMin": 79, "potMax": 95, "umur": 22, "harga": 19.5, "status": "Tim pertama"}, {"id": 308, "negara": "Senegal 🇸🇳", "nama": "Lamine CAMARA", "klub": "AS Monaco ( ASM )", "posisi": "GT", "no": "8", "peringkat": 81, "potMin": 81, "potMax": 97, "umur": 22, "harga": 23.0, "status": "Tim pertama"}, {"id": 309, "negara": "Senegal 🇸🇳", "nama": "Pape Matar SARR", "klub": "Tottenham ( TOT )", "posisi": "GT", "no": "29", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 23, "harga": 23.0, "status": "Dipinjamkan (Pj)"}, {"id": 310, "negara": "Serbia 🇷🇸", "nama": "Vasilije KOSTOV", "klub": "Crvena Zvezda ( CZV )", "posisi": "AMT", "no": "22", "peringkat": 76, "potMin": 78, "potMax": 98, "umur": 18, "harga": 15.5, "status": "Tim pertama"}, {"id": 311, "negara": "Serbia 🇷🇸", "nama": "Jan-Carlo SIMIĆ", "klub": "Al Ittihad ( ITH )", "posisi": "BT", "no": "4", "peringkat": 75, "potMin": 75, "potMax": 95, "umur": 20, "harga": 12.5, "status": "Tim pertama"}, {"id": 312, "negara": "Serbia 🇷🇸", "nama": "Adem AVDIĆ", "klub": "Crvena Zvezda ( CZV )", "posisi": "DMK", "no": "71", "peringkat": 71, "potMin": 72, "potMax": 92, "umur": 18, "harga": 11.0, "status": "Tim pertama"}, {"id": 313, "negara": "Skotlandia 🏴󠁧󠁢󠁳󠁣󠁴󠁿", "nama": "Alfie OSBORNE", "klub": "Chelsea ( CHE )", "posisi": "GT", "no": "49", "peringkat": 44, "potMin": 72, "potMax": 92, "umur": 17, "harga": 2.25, "status": "Tim pertama"}, {"id": 314, "negara": "Slovenia 🇸🇮", "nama": "Benjamin SESKO", "klub": "Manchester United ( MUN )", "posisi": "FT", "no": "30", "peringkat": 86, "potMin": 86, "potMax": 94, "umur": 23, "harga": 39.0, "status": "Tim pertama"}, {"id": 315, "negara": "Spanyol 🇪🇸", "nama": "Nico WILLIAMS", "klub": "Athletic Bilbao ( ATH )", "posisi": "AMK", "no": "10", "peringkat": 87, "potMin": 87, "potMax": 97, "umur": 23, "harga": 45.5, "status": "Tim pertama"}, {"id": 316, "negara": "Spanyol 🇪🇸", "nama": "Yéremi PINO", "klub": "Crystal Palace ( CRY )", "posisi": "AMK", "no": "10", "peringkat": 84, "potMin": 84, "potMax": 94, "umur": 23, "harga": 29.0, "status": "Tim pertama"}, {"id": 317, "negara": "Spanyol 🇪🇸", "nama": "Ansu FATI", "klub": "AS Monaco ( ASM )", "posisi": "AMK", "no": "31", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 18.0, "status": "Tim pertama"}, {"id": 318, "negara": "Spanyol 🇪🇸", "nama": "Alberto MOLEIRO", "klub": "Villarreal ( VIL )", "posisi": "AMK", "no": "10", "peringkat": 86, "potMin": 86, "potMax": 94, "umur": 22, "harga": 39.5, "status": "Tim pertama"}, {"id": 319, "negara": "Spanyol 🇪🇸", "nama": "Víctor MUÑOZ", "klub": "Liverpool ( LIV )", "posisi": "AMK", "no": "23", "peringkat": 79, "potMin": 79, "potMax": 91, "umur": 22, "harga": 15.5, "status": "Tim pertama"}, {"id": 320, "negara": "Spanyol 🇪🇸", "nama": "Jesús RODRÍGUEZ", "klub": "Como ( COM )", "posisi": "AMK", "no": "17", "peringkat": 79, "potMin": 80, "potMax": 99, "umur": 20, "harga": 20.5, "status": "Tim pertama"}, {"id": 321, "negara": "Spanyol 🇪🇸", "nama": "Toni FERNÁNDEZ", "klub": "Barcelona ( BAR )", "posisi": "AMR", "no": "31", "peringkat": 65, "potMin": 80, "potMax": 99, "umur": 17, "harga": 5.5, "status": "Dipinjamkan (Pj)"}, {"id": 322, "negara": "Spanyol 🇪🇸", "nama": "Lamine YAMAL", "klub": "Barcelona ( BAR )", "posisi": "AMR", "no": "10", "peringkat": 92, "potMin": 92, "potMax": 99, "umur": 18, "harga": 118.0, "status": "Tim pertama"}, {"id": 323, "negara": "Spanyol 🇪🇸", "nama": "Fermín LÓPEZ", "klub": "Barcelona ( BAR )", "posisi": "AMT", "no": "7", "peringkat": 86, "potMin": 86, "potMax": 95, "umur": 23, "harga": 37.5, "status": "Tim pertama"}, {"id": 324, "negara": "Spanyol 🇪🇸", "nama": "Dro FERNÁNDEZ", "klub": "Paris Saint Germain ( PSG )", "posisi": "AMT", "no": "27", "peringkat": 71, "potMin": 73, "potMax": 93, "umur": 18, "harga": 5.25, "status": "Tim pertama"}, {"id": 325, "negara": "Spanyol 🇪🇸", "nama": "Peio CANALES", "klub": "Athletic Bilbao ( ATH )", "posisi": "AMT", "no": "28", "peringkat": 74, "potMin": 74, "potMax": 90, "umur": 21, "harga": 9.25, "status": "Tim pertama"}, {"id": 326, "negara": "Spanyol 🇪🇸", "nama": "Pau CUBARSÍ", "klub": "Barcelona ( BAR )", "posisi": "BT", "no": "5", "peringkat": 87, "potMin": 87, "potMax": 98, "umur": 19, "harga": 60.0, "status": "Tim pertama"}, {"id": 327, "negara": "Spanyol 🇪🇸", "nama": "Alejandro BALDE", "klub": "Barcelona ( BAR )", "posisi": "DMK", "no": "3", "peringkat": 86, "potMin": 86, "potMax": 98, "umur": 22, "harga": 38.5, "status": "Tim pertama"}, {"id": 328, "negara": "Spanyol 🇪🇸", "nama": "Víctor VALDEPEÑAS", "klub": "Fiorentina ( FIO )", "posisi": "BT", "no": "21", "peringkat": 67, "potMin": 77, "potMax": 97, "umur": 19, "harga": 6.25, "status": "Tim pertama"}, {"id": 329, "negara": "Spanyol 🇪🇸", "nama": "Jacobo RAMÓN", "klub": "Como ( COM )", "posisi": "BT", "no": "4", "peringkat": 80, "potMin": 80, "potMax": 97, "umur": 21, "harga": 22.5, "status": "Tim pertama"}, {"id": 330, "negara": "Spanyol 🇪🇸", "nama": "Jon MARTÍN", "klub": "Real Sociedad ( RSO )", "posisi": "BT", "no": "6", "peringkat": 80, "potMin": 80, "potMax": 95, "umur": 20, "harga": 25.0, "status": "Tim pertama"}, {"id": 331, "negara": "Spanyol 🇪🇸", "nama": "Álex JIMÉNEZ", "klub": "Fiorentina ( FIO )", "posisi": "DMR", "no": "20", "peringkat": 79, "potMin": 79, "potMax": 95, "umur": 21, "harga": 19.5, "status": "Tim pertama"}, {"id": 332, "negara": "Spanyol 🇪🇸", "nama": "Yarek GASIOROWSKI", "klub": "PSV Eindhoven ( PSV )", "posisi": "BT", "no": "3", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 21, "harga": 15.0, "status": "Tim pertama"}, {"id": 333, "negara": "Spanyol 🇪🇸", "nama": "Dean HUIJSEN", "klub": "Real Madrid ( RMA )", "posisi": "BT", "no": "4", "peringkat": 86, "potMin": 86, "potMax": 94, "umur": 21, "harga": 42.0, "status": "Tim pertama"}, {"id": 334, "negara": "Spanyol 🇪🇸", "nama": "Álex VALLE", "klub": "Como ( COM )", "posisi": "DMK", "no": "3", "peringkat": 79, "potMin": 79, "potMax": 94, "umur": 22, "harga": 16.0, "status": "Tim pertama"}, {"id": 335, "negara": "Spanyol 🇪🇸", "nama": "Álvaro CARRERAS", "klub": "Real Madrid ( RMA )", "posisi": "DMK", "no": "18", "peringkat": 84, "potMin": 84, "potMax": 94, "umur": 23, "harga": 29.0, "status": "Tim pertama"}, {"id": 336, "negara": "Spanyol 🇪🇸", "nama": "Marc CASADÓ", "klub": "Barcelona ( BAR )", "posisi": "DMT", "no": "6", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 22, "harga": 18.5, "status": "Dipinjamkan (Pj)"}, {"id": 337, "negara": "Spanyol 🇪🇸", "nama": "Cristhian MOSQUERA", "klub": "Arsenal ( ARS )", "posisi": "BT", "no": "3", "peringkat": 80, "potMin": 80, "potMax": 93, "umur": 22, "harga": 24.0, "status": "Tim pertama"}, {"id": 338, "negara": "Spanyol 🇪🇸", "nama": "Marc BERNAL", "klub": "Barcelona ( BAR )", "posisi": "DMT", "no": "22", "peringkat": 75, "potMin": 75, "potMax": 93, "umur": 19, "harga": 12.0, "status": "Tim pertama"}, {"id": 339, "negara": "Spanyol 🇪🇸", "nama": "Iván FRESNEDA", "klub": "Sporting CP ( SCP )", "posisi": "DMR", "no": "22", "peringkat": 79, "potMin": 79, "potMax": 92, "umur": 21, "harga": 20.5, "status": "Tim pertama"}, {"id": 340, "negara": "Spanyol 🇪🇸", "nama": "Raúl ASENCIO", "klub": "Real Madrid ( RMA )", "posisi": "BT", "no": "2", "peringkat": 81, "potMin": 81, "potMax": 90, "umur": 23, "harga": 17.5, "status": "Tim pertama"}, {"id": 341, "negara": "Spanyol 🇪🇸", "nama": "Ferrán TORRES", "klub": "Paris Saint Germain ( PSG )", "posisi": "FT", "no": "9", "peringkat": 87, "potMin": 87, "potMax": 90, "umur": 26, "harga": 37.0, "status": "Tim pertama"}, {"id": 342, "negara": "Spanyol 🇪🇸", "nama": "Eliezer MAYENDA", "klub": "Rennes ( REN )", "posisi": "FT", "no": "12", "peringkat": 74, "potMin": 74, "potMax": 90, "umur": 21, "harga": 8.75, "status": "Tim pertama"}, {"id": 343, "negara": "Spanyol 🇪🇸", "nama": "Samu AGHEHOWA", "klub": "FC Porto ( FCP )", "posisi": "FT", "no": "9", "peringkat": 82, "potMin": 82, "potMax": 99, "umur": 22, "harga": 26.5, "status": "Tim pertama"}, {"id": 344, "negara": "Spanyol 🇪🇸", "nama": "David RAYA", "klub": "Arsenal ( ARS )", "posisi": "GK", "no": "1", "peringkat": 88, "potMin": 88, "potMax": 91, "umur": 30, "harga": 30.0, "status": "Tim pertama"}, {"id": 345, "negara": "Spanyol 🇪🇸", "nama": "Javi GUERRA", "klub": "Valencia ( VAL )", "posisi": "GT", "no": "8", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 23, "harga": 21.5, "status": "Tim pertama"}, {"id": 346, "negara": "Spanyol 🇪🇸", "nama": "Mikel JAUREGIZAR", "klub": "Athletic Bilbao ( ATH )", "posisi": "GT", "no": "18", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 22, "harga": 26.0, "status": "Tim pertama"}, {"id": 347, "negara": "Spanyol 🇪🇸", "nama": "Pablo GAVI", "klub": "Barcelona ( BAR )", "posisi": "GT", "no": "6", "peringkat": 86, "potMin": 86, "potMax": 98, "umur": 21, "harga": 43.0, "status": "Tim pertama"}, {"id": 348, "negara": "Spanyol 🇪🇸", "nama": "Gonzalez PEDRI", "klub": "Barcelona ( BAR )", "posisi": "GT", "no": "8", "peringkat": 92, "potMin": 92, "potMax": 99, "umur": 23, "harga": 81.5, "status": "Tim pertama"}, {"id": 349, "negara": "Swedia 🇸🇪", "nama": "Williot SWEDBERG", "klub": "Celta Vigo ( CEL )", "posisi": "AMK", "no": "19", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 22, "harga": 13.5, "status": "Tim pertama"}, {"id": 350, "negara": "Swedia 🇸🇪", "nama": "Love ARRHOV", "klub": "Frankfurt ( SGE )", "posisi": "AMT", "no": "31", "peringkat": 61, "potMin": 71, "potMax": 91, "umur": 18, "harga": 3.25, "status": "Tim pertama"}, {"id": 351, "negara": "Swedia 🇸🇪", "nama": "Alexander ISAK", "klub": "Liverpool ( LIV )", "posisi": "FT", "no": "9", "peringkat": 90, "potMin": 90, "potMax": 94, "umur": 26, "harga": 59.5, "status": "Tim pertama"}, {"id": 352, "negara": "Swedia 🇸🇪", "nama": "Lucas BERGVALL", "klub": "Tottenham ( TOT )", "posisi": "GT", "no": "15", "peringkat": 79, "potMin": 80, "potMax": 99, "umur": 20, "harga": 20.0, "status": "Tim pertama"}, {"id": 353, "negara": "Swedia 🇸🇪", "nama": "Hugo LARSSON", "klub": "Fulham ( FUL )", "posisi": "GT", "no": "15", "peringkat": 81, "potMin": 81, "potMax": 97, "umur": 22, "harga": 23.5, "status": "Tim pertama"}, {"id": 354, "negara": "Swedia 🇸🇪", "nama": "Yasin AYARI", "klub": "Brighton & Hove Albion ( BHA )", "posisi": "GT", "no": "26", "peringkat": 81, "potMin": 81, "potMax": 97, "umur": 22, "harga": 24.5, "status": "Tim pertama"}, {"id": 355, "negara": "Swiss 🇨🇭", "nama": "Zachary ATHEKAME", "klub": "Lyon ( OL )", "posisi": "DMR", "no": "13", "peringkat": 74, "potMin": 74, "potMax": 90, "umur": 21, "harga": 7.5, "status": "Dipinjamkan (Pj)"}, {"id": 356, "negara": "Swiss 🇨🇭", "nama": "Johan MANZAMBI", "klub": "Aston Villa ( AVL )", "posisi": "GT", "no": "44", "peringkat": 79, "potMin": 79, "potMax": 90, "umur": 20, "harga": 15.5, "status": "Tim pertama"}, {"id": 357, "negara": "Turki 🇹🇷", "nama": "Kenan YILDIZ", "klub": "Juventus ( JUV )", "posisi": "AMK", "no": "10", "peringkat": 86, "potMin": 86, "potMax": 98, "umur": 21, "harga": 44.0, "status": "Tim pertama"}, {"id": 358, "negara": "Turki 🇹🇷", "nama": "Can UZUN", "klub": "Frankfurt ( SGE )", "posisi": "AMT", "no": "42", "peringkat": 81, "potMin": 81, "potMax": 97, "umur": 20, "harga": 26.5, "status": "Tim pertama"}, {"id": 359, "negara": "Turki 🇹🇷", "nama": "Arda GÜLER", "klub": "Real Madrid ( RMA )", "posisi": "AMT", "no": "15", "peringkat": 86, "potMin": 86, "potMax": 94, "umur": 21, "harga": 45.0, "status": "Tim pertama"}, {"id": 360, "negara": "Turki 🇹🇷", "nama": "Mertcan AYHAN", "klub": "Schalke 04 ( S04 )", "posisi": "BT", "no": "43", "peringkat": 70, "potMin": 73, "potMax": 93, "umur": 19, "harga": 5.5, "status": "Tim pertama"}, {"id": 361, "negara": "Turki 🇹🇷", "nama": "Deniz GÜL", "klub": "Galatasaray ( GS )", "posisi": "FT", "no": "21", "peringkat": 74, "potMin": 74, "potMax": 90, "umur": 22, "harga": 8.5, "status": "Tim pertama"}, {"id": 362, "negara": "Turki 🇹🇷", "nama": "Semih KILICSOY", "klub": "Beşiktaş ( BJK )", "posisi": "FT", "no": "90", "peringkat": 73, "potMin": 73, "potMax": 92, "umur": 20, "harga": 7.0, "status": "Tim pertama"}, {"id": 363, "negara": "Ukraina 🇺🇦", "nama": "Georgiy SUDAKOV", "klub": "Benfica ( SLB )", "posisi": "AMT", "no": "10", "peringkat": 82, "potMin": 82, "potMax": 92, "umur": 23, "harga": 24.0, "status": "Tim pertama"}, {"id": 364, "negara": "Ukraina 🇺🇦", "nama": "Illya ZABARNYI", "klub": "Paris Saint Germain ( PSG )", "posisi": "BT", "no": "6", "peringkat": 83, "potMin": 83, "potMax": 93, "umur": 23, "harga": 29.0, "status": "Tim pertama"}, {"id": 365, "negara": "Ukraina 🇺🇦", "nama": "Anatoliy TRUBIN", "klub": "Benfica ( SLB )", "posisi": "GK", "no": "1", "peringkat": 81, "potMin": 81, "potMax": 91, "umur": 24, "harga": 22.5, "status": "Tim pertama"}, {"id": 366, "negara": "Ukraina 🇺🇦", "nama": "Yehor YARMOLYUK", "klub": "Brentford ( BRE )", "posisi": "GT", "no": "6", "peringkat": 81, "potMin": 81, "potMax": 93, "umur": 22, "harga": 19.0, "status": "Tim pertama"}, {"id": 367, "negara": "Uruguay 🇺🇾", "nama": "Federico VALVERDE", "klub": "Real Madrid ( RMA )", "posisi": "GT", "no": "8", "peringkat": 90, "potMin": 90, "potMax": 92, "umur": 27, "harga": 54.0, "status": "Tim pertama"}, {"id": 368, "negara": "Uzbekistan 🇺🇿", "nama": "Abdukodir KHUSANOV", "klub": "Manchester City ( MCI )", "posisi": "BT", "no": "45", "peringkat": 80, "potMin": 80, "potMax": 95, "umur": 22, "harga": 22.0, "status": "Tim pertama"}, {"id": 369, "negara": "Yunani 🇬🇷", "nama": "Konstantinos KARETSAS", "klub": "Dortmund ( BVB )", "posisi": "AMT", "no": "19", "peringkat": 76, "potMin": 76, "potMax": 94, "umur": 18, "harga": 15.5, "status": "Tim pertama"}, {"id": 370, "negara": "Yunani 🇬🇷", "nama": "Konstantinos KOULIERAKIS", "klub": "AS Roma ( ROM )", "posisi": "BT", "no": "3", "peringkat": 78, "potMin": 78, "potMax": 94, "umur": 22, "harga": 18.0, "status": "Tim pertama"}, {"id": 371, "negara": "Yunani 🇬🇷", "nama": "Christos MOUZAKITIS", "klub": "Hull City ( HUL )", "posisi": "GT", "no": "36", "peringkat": 78, "potMin": 78, "potMax": 91, "umur": 19, "harga": 16.0, "status": "Tim pertama"}];
+    const STORAGE_KEY = 'data_pemain_app_v2';
+    let players = [];
+    let selectedPositions = new Set();
+    let deferredPrompt = null;
+
+    // PWA Install Prompt
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('installBtn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    async function installApp() {
+      if (!deferredPrompt) {
+        alert('Untuk menambahkan ke layar utama:\n• Chrome Android: ketuk menu ⋮ → "Tambahkan ke Layar utama"\n• Safari iPhone: ketuk Share → "Tambah ke Layar Utama"');
+        return;
+      }
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('installBtn').classList.add('hidden');
+      }
+      deferredPrompt = null;
+    }
+
+    // Helper: pecah posisi jika pemain punya beberapa posisi (dipisah koma / garis miring)
+    function getPlayerPositions(posisiStr) {
+      if (!posisiStr) return [];
+      return String(posisiStr).split(/[,/]/).map(s => s.trim().toUpperCase()).filter(Boolean);
+    }
+
+    // Multi-Select Dropdown Controls
+    function togglePosDropdown() {
+      const menu = document.getElementById('posDropdownMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('multiPosWrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        document.getElementById('posDropdownMenu').classList.add('hidden');
+      }
+    });
+
+    function togglePosition(pos) {
+      if (selectedPositions.has(pos)) {
+        selectedPositions.delete(pos);
+      } else {
+        selectedPositions.add(pos);
+      }
+      updatePositionUI();
+      renderTable();
+    }
+
+    function selectAllPositions() {
+      const allPos = new Set();
+      players.forEach(p => getPlayerPositions(p.posisi).forEach(pos => allPos.add(pos)));
+      selectedPositions = allPos;
+      updatePositionUI();
+      renderTable();
+    }
+
+    function clearPositions() {
+      selectedPositions.clear();
+      updatePositionUI();
+      renderTable();
+    }
+
+    function updatePositionUI() {
+      const checkboxes = document.querySelectorAll('#posCheckboxList input[type="checkbox"]');
+      checkboxes.forEach(cb => {
+        cb.checked = selectedPositions.has(cb.value);
+      });
+
+      const label = document.getElementById('posDropdownLabel');
+      const chipsDiv = document.getElementById('activePosChips');
+      if (selectedPositions.size === 0) {
+        label.textContent = 'Semua Posisi';
+        chipsDiv.classList.add('hidden');
+        chipsDiv.classList.remove('flex');
+      } else {
+        const arr = Array.from(selectedPositions).sort();
+        label.textContent = arr.length <= 2 ? arr.join(', ') : `${arr.length} posisi dipilih`;
+        chipsDiv.classList.remove('hidden');
+        chipsDiv.classList.add('flex');
+        chipsDiv.innerHTML = '<span class="text-xs font-medium text-slate-500 mr-1">Posisi dipilih:</span>' +
+          arr.map(pos => `
+            <button type="button" onclick="togglePosition('${pos}')" class="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded-full bg-blue-100 text-blue-700 hover:bg-blue-200 transition">
+              ${pos} <span class="text-blue-500 font-bold">&times;</span>
+            </button>
+          `).join('');
+      }
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try { players = JSON.parse(saved); } catch(e) { players = [...INITIAL_DATA]; }
+      } else {
+        players = [...INITIAL_DATA];
+      }
+      populateFilters();
+      renderTable();
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+    }
+
+    function populateFilters() {
+      const posSet = new Set();
+      players.forEach(p => getPlayerPositions(p.posisi).forEach(pos => posSet.add(pos)));
+      const sortedPos = Array.from(posSet).sort();
+
+      // Bersihkan posisi yang sudah tidak ada di data
+      selectedPositions.forEach(pos => {
+        if (!posSet.has(pos)) selectedPositions.delete(pos);
+      });
+
+      const posList = document.getElementById('posCheckboxList');
+      posList.innerHTML = sortedPos.map(pos => `
+        <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 cursor-pointer text-xs font-medium text-slate-700 select-none">
+          <input type="checkbox" value="${pos}" onchange="togglePosition('${pos}')" ${selectedPositions.has(pos) ? 'checked' : ''} class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+          <span>${pos}</span>
+        </label>
+      `).join('');
+
+      updatePositionUI();
+
+      const statusSet = new Set(players.map(p => p.status).filter(Boolean));
+      const statusSelect = document.getElementById('filterStatus');
+      const curStatus = statusSelect.value;
+      statusSelect.innerHTML = '<option value="">Semua Status</option>' + 
+        Array.from(statusSet).sort().map(s => `<option value="${s}">${s}</option>`).join('');
+      statusSelect.value = curStatus;
+    }
+
+    function applyPreset(sortKey) {
+      document.getElementById('sortBy').value = sortKey;
+      renderTable();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      selectedPositions.clear();
+      updatePositionUI();
+      document.getElementById('filterStatus').value = '';
+      document.getElementById('minHarga').value = '';
+      document.getElementById('maxHarga').value = '';
+      document.getElementById('minPotMax').value = '';
+      document.getElementById('maxPotMax').value = '';
+      document.getElementById('minPotMin').value = '';
+      document.getElementById('maxPotMin').value = '';
+      document.getElementById('minUmur').value = '';
+      document.getElementById('maxUmur').value = '';
+      document.getElementById('sortBy').value = 'harga-desc';
+      renderTable();
+    }
+
+    function parseNum(id) {
+      const v = document.getElementById(id).value;
+      return v === '' ? null : Number(v);
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const status = document.getElementById('filterStatus').value;
+      const sort = document.getElementById('sortBy').value;
+
+      const minH = parseNum('minHarga');
+      const maxH = parseNum('maxHarga');
+      const minPMax = parseNum('minPotMax');
+      const maxPMax = parseNum('maxPotMax');
+      const minPMin = parseNum('minPotMin');
+      const maxPMin = parseNum('maxPotMin');
+      const minU = parseNum('minUmur');
+      const maxU = parseNum('maxUmur');
+
+      let filtered = players.filter(p => {
+        const matchQ = !q || p.nama.toLowerCase().includes(q) || p.klub.toLowerCase().includes(q) || p.negara.toLowerCase().includes(q);
+        const pPositions = getPlayerPositions(p.posisi);
+        const matchPos = selectedPositions.size === 0 || pPositions.some(pos => selectedPositions.has(pos));
+        const matchStatus = !status || p.status === status;
+        const matchH = (minH === null || p.harga >= minH) && (maxH === null || p.harga <= maxH);
+        const matchPMax = (minPMax === null || p.potMax >= minPMax) && (maxPMax === null || p.potMax <= maxPMax);
+        const matchPMin = (minPMin === null || p.potMin >= minPMin) && (maxPMin === null || p.potMin <= maxPMin);
+        const matchU = (minU === null || p.umur >= minU) && (maxU === null || p.umur <= maxU);
+        return matchQ && matchPos && matchStatus && matchH && matchPMax && matchPMin && matchU;
+      });
+
+      filtered.sort((a, b) => {
+        switch (sort) {
+          case 'harga-desc': return b.harga - a.harga;
+          case 'harga-asc': return a.harga - b.harga;
+          case 'potMax-desc': return b.potMax - a.potMax || b.peringkat - a.peringkat;
+          case 'potMax-asc': return a.potMax - b.potMax || a.peringkat - b.peringkat;
+          case 'potMin-desc': return b.potMin - a.potMin || b.potMax - a.potMax;
+          case 'potMin-asc': return a.potMin - b.potMin || a.potMax - b.potMax;
+          case 'umur-desc': return b.umur - a.umur;
+          case 'umur-asc': return a.umur - b.umur;
+          case 'peringkat-desc': return b.peringkat - a.peringkat;
+          case 'peringkat-asc': return a.peringkat - b.peringkat;
+          case 'nama-asc': return a.nama.localeCompare(b.nama);
+          default: return 0;
+        }
+      });
+
+      document.getElementById('stat-total').textContent = players.length;
+      document.getElementById('stat-shown').textContent = filtered.length;
+
+      if (filtered.length > 0) {
+        const hVals = filtered.map(p => Number(p.harga || 0));
+        const pVals = filtered.map(p => Number(p.potMax || 0));
+        const uVals = filtered.map(p => Number(p.umur || 0));
+        document.getElementById('stat-harga-range').textContent = `${Math.min(...hVals).toFixed(2)} - ${Math.max(...hVals).toFixed(2)}`;
+        document.getElementById('stat-pot-range').textContent = `${Math.min(...pVals)} - ${Math.max(...pVals)}`;
+        document.getElementById('stat-age-range').textContent = `${Math.min(...uVals)} - ${Math.max(...uVals)} thn`;
+      } else {
+        document.getElementById('stat-harga-range').textContent = '0 - 0';
+        document.getElementById('stat-pot-range').textContent = '0 - 0';
+        document.getElementById('stat-age-range').textContent = '0 - 0';
+      }
+
+      const tbody = document.getElementById('tableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="12" class="text-center py-8 text-slate-400">Tidak ada data pemain yang cocok dengan filter.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        let badgeColor = 'bg-slate-100 text-slate-700';
+        if (p.status === 'Tim pertama') badgeColor = 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+        else if (p.status.includes('Dipinjamkan')) badgeColor = 'bg-amber-50 text-amber-700 border border-amber-200';
+        else if (p.status.includes('cadangan')) badgeColor = 'bg-blue-50 text-blue-700 border border-blue-200';
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-4 py-3 font-medium text-slate-900 whitespace-nowrap">${p.nama}</td>
+            <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${p.negara}</td>
+            <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${p.klub}</td>
+            <td class="px-3 py-3 text-center"><span class="px-2 py-0.5 bg-slate-100 text-slate-700 rounded text-xs font-semibold">${p.posisi}</span></td>
+            <td class="px-3 py-3 text-center text-slate-500">${p.no}</td>
+            <td class="px-3 py-3 text-center font-semibold text-blue-600">${p.peringkat}</td>
+            <td class="px-3 py-3 text-center text-slate-700">${p.potMin}</td>
+            <td class="px-3 py-3 text-center font-semibold text-emerald-600">${p.potMax}</td>
+            <td class="px-3 py-3 text-center text-slate-600">${p.umur}</td>
+            <td class="px-3 py-3 text-right font-semibold text-slate-900 whitespace-nowrap">${Number(p.harga).toFixed(2)}</td>
+            <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-medium ${badgeColor}">${p.status}</span></td>
+            <td class="px-4 py-3 text-center whitespace-nowrap space-x-1">
+              <button onclick="openModal(${p.id})" class="px-2.5 py-1 text-xs font-medium text-blue-600 hover:bg-blue-50 rounded transition">Edit</button>
+              <button onclick="deletePlayer(${p.id})" class="px-2.5 py-1 text-xs font-medium text-red-600 hover:bg-red-50 rounded transition">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openModal(id = null) {
+      const modal = document.getElementById('modal');
+      const title = document.getElementById('modalTitle');
+      if (id !== null) {
+        const p = players.find(x => x.id === id);
+        if (!p) return;
+        title.textContent = 'Edit Pemain';
+        document.getElementById('editId').value = p.id;
+        document.getElementById('fNama').value = p.nama;
+        document.getElementById('fNegara').value = p.negara;
+        document.getElementById('fKlub').value = p.klub;
+        document.getElementById('fPosisi').value = p.posisi;
+        document.getElementById('fNo').value = p.no;
+        document.getElementById('fPeringkat').value = p.peringkat;
+        document.getElementById('fUmur').value = p.umur;
+        document.getElementById('fPotMin').value = p.potMin;
+        document.getElementById('fPotMax').value = p.potMax;
+        document.getElementById('fHarga').value = p.harga;
+        document.getElementById('fStatus').value = p.status;
+      } else {
+        title.textContent = 'Tambah Pemain Baru';
+        document.getElementById('playerForm').reset();
+        document.getElementById('editId').value = '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function savePlayer(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('editId').value;
+      const data = {
+        nama: document.getElementById('fNama').value.trim(),
+        negara: document.getElementById('fNegara').value.trim(),
+        klub: document.getElementById('fKlub').value.trim(),
+        posisi: document.getElementById('fPosisi').value.trim().toUpperCase(),
+        no: document.getElementById('fNo').value.trim(),
+        peringkat: Number(document.getElementById('fPeringkat').value) || 0,
+        umur: Number(document.getElementById('fUmur').value) || 0,
+        potMin: Number(document.getElementById('fPotMin').value) || 0,
+        potMax: Number(document.getElementById('fPotMax').value) || 0,
+        harga: Number(document.getElementById('fHarga').value) || 0,
+        status: document.getElementById('fStatus').value
+      };
+      if (idVal) {
+        const idx = players.findIndex(p => p.id === Number(idVal));
+        if (idx !== -1) players[idx] = { ...players[idx], ...data };
+      } else {
+        const newId = players.length > 0 ? Math.max(...players.map(p => p.id)) + 1 : 1;
+        players.unshift({ id: newId, ...data });
+      }
+      saveData();
+      populateFilters();
+      renderTable();
+      closeModal();
+    }
+
+    function deletePlayer(id) {
+      if (confirm('Yakin ingin menghapus pemain ini?')) {
+        players = players.filter(p => p.id !== id);
+        saveData();
+        populateFilters();
+        renderTable();
+      }
+    }
+
+    function resetData() {
+      if (confirm('Kembalikan semua data ke isi file Excel awal? Perubahan yang belum di-export akan hilang.')) {
+        players = [...INITIAL_DATA];
+        saveData();
+        populateFilters();
+        renderTable();
+      }
+    }
+
+    function exportCSV() {
+      const headers = ['Negara', 'Nama Pemain', 'Klub', 'Posisi', 'No.', 'Peringkat', 'Potensial Min', 'Potensial Max', 'Umur', 'Harga', 'Status Tim'];
+      const rows = players.map(p => [
+        p.negara, p.nama, p.klub, p.posisi, p.no, p.peringkat, p.potMin, p.potMax, p.umur, p.harga, p.status
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Data_Pemain_Edited.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportExcel() {
+      const data = players.map(p => ({
+        'Negara': p.negara, 'Nama Pemain': p.nama, 'Klub': p.klub, 'Posisi': p.posisi,
+        'No.': p.no, 'Peringkat': p.peringkat, 'Potensial Min': p.potMin, 'Potensial Max': p.potMax,
+        'Umur': p.umur, 'Harga': p.harga, 'Status Tim': p.status
+      }));
+      const ws = XLSX.utils.json_to_sheet(data);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+      XLSX.writeFile(wb, 'Data_Pemain_Edited.xlsx');
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
